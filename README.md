@@ -2,6 +2,8 @@
 
 <h3 align="center">Type one command. Get a course you can turn, tap and take apart.</h3>
 
+<p align="center"><a href="https://gocaego.github.io/learn3d/"><img src="assets/try-lesson.svg" alt="Try a lesson now" width="250"></a><br><sub>Opens in your browser. Nothing to install.</sub></p>
+
 ```text
 /learn3d how volcanoes work
 ```
@@ -15,7 +17,7 @@
 | <img src="assets/course-supercar.gif" alt="A supercar's carbon tub, engine and subframes coming apart and going back together" width="225"> | <img src="assets/course-star-nursery.gif" alt="A 3D view of two newborn stars surrounded by gas and dust" width="225"> | <img src="assets/course-sugar-molecule.gif" alt="Two sugar molecules, then one being rebuilt atom by atom" width="225"> |
 | *Monocoque*: how supercars are built | *Sweet Dust*: sugar in space | *Sweet Dust*: the chemistry |
 
-**Want to try one?** Download this repo and open `sample-lesson/Open me.html`. It's a full lesson on how power gets from wind and solar farms to a data center.
+**[Try a lesson in your browser](https://gocaego.github.io/learn3d/)**. It's a full lesson on how power gets from wind and solar farms to a data center.
 
 ## It remembers you
 
@@ -121,7 +123,7 @@ Setup offers to download Node.js and the audio tools if you don't have them.
 |---|---|
 | `skills/learn3d/` | The 3D skill: models, walkthroughs and fact-checking |
 | `skills/learned/` | The course engine it runs on: interviews, reviews and progress |
-| `sample-lesson/` | A finished lesson you can open |
+| `sample-lesson/` | The finished lesson you can [try online](https://gocaego.github.io/learn3d/) |
 | `guide.html` | The full guide |
 | `setup.sh` | The installer |
 
