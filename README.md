@@ -6,7 +6,7 @@
 /learn3d how volcanoes work
 ```
 
-**Learn3d** is a free, open-source skill for [Claude Code](https://claude.com/claude-code). Name any topic and Claude researches it, builds interactive 3D lessons and teaches them to you, one at a time. Use it for your own courses, training, presentations or any other project.
+**Learn3d** is a free, open-source skill for [Claude Code](https://claude.com/claude-code). Name any topic and Claude researches it, builds interactive 3D lessons and teaches them to you, one at a time. **It remembers what you've learned**, in notes you can open in [Obsidian](https://obsidian.md). Use it for your own courses, training, presentations or any other project.
 
 ## Courses made with it
 
@@ -16,6 +16,28 @@
 | *Monocoque*: how supercars are built | *Sweet Dust*: sugar in space | *Sweet Dust*: the chemistry |
 
 **Want to try one?** Download this repo and open `sample-lesson/Open me.html`. It's a full lesson on how power gets from wind and solar farms to a data center.
+
+## It remembers you
+
+A normal chat starts from zero. Learn3d keeps a memory for every course, and Claude reads it back before it teaches you anything new. Type `/learn3d` a week later and it picks up where you stopped.
+
+| It remembers | Where it's saved |
+|---|---|
+| Why you're learning this | `MISSION.md` |
+| Where you are and what's next | `START HERE.md` |
+| What hasn't stuck yet | `GAPS.md` |
+| How you did, and what to review next | Your lesson notes and review schedule |
+| Words and ideas you've covered | The glossary |
+
+### See it all in Obsidian
+
+That memory is a folder of plain notes on your Desktop called `Learn3D Courses`. Setup prepares it as an [Obsidian](https://obsidian.md) vault, so you can read your notes, follow the links between them and see how the ideas connect in the graph view.
+
+1. Install Obsidian. It's free.
+2. Choose **Open folder as vault** and pick `Learn3D Courses`.
+3. Open `START HERE` inside any course.
+
+The 3D lessons open in your web browser. Already have a vault? You can choose to keep a course there instead. Obsidian is optional: the memory works without it.
 
 ## What it is for
 
@@ -53,7 +75,7 @@ I made it free so that anybody can use it.
 - 3D models with guided walkthroughs, sliders and build challenges
 - Audio narration by two hosts, generated on your own computer
 - Recommended videos, each checked to be real
-- A folder that holds your lessons, progress and gaps, and opens in Obsidian too
+- A memory of your progress, gaps and reviews, kept as notes that open in Obsidian
 - No paid services beyond your Claude plan
 
 ## Install
