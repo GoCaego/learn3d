@@ -143,7 +143,7 @@
       st.state = s;
       if (pill) {
         var labels = {
-          idle: ['Not connected', 'Answers are kept in this browser. Use Copy results at the end, or start the course server.'],
+          idle: meta('learned-demo') ? ['Sample lesson', 'Your answers stay in this browser. Nothing is sent anywhere.'] : ['Not connected', 'Answers are kept in this browser. Use Copy results at the end, or start the course server.'],
           connected: ['Saving on', 'Connected to your course folder. Answers save as you go.'],
           saved: ['Saved', st.rejected ? 'Your other answers are saved to your course folder.' : 'Every answer so far is saved to your course folder.'],
           queued: ['Not saved yet', 'Course server not reachable. Answers are queued in this browser and will save next time; or use Copy results at the end.']
@@ -1534,6 +1534,7 @@
       var msg = completed
         ? 'Lesson finished. ' + (ps.state === 'saved' && !ps.rejected ? 'Everything is saved to your course folder.' : 'Copy your results for Claude to be safe.')
         : (ps.state === 'saved' || ps.state === 'connected' ? 'Your answers are saving to your course folder as you go.' : 'Answers are not reaching your course folder right now. Use Copy results and paste them to Claude.');
+      if (meta('learned-demo')) msg = (completed ? 'Lesson finished. ' : '') + 'This is a sample, so your answers stay in this browser.';
       if (ps.rejected) msg += ' ' + Progress.rejectedNote();
       if (earlierVisits) msg += ' This includes answers from earlier visits: your first try at each question is the one that counts.';
       note.textContent = msg;
