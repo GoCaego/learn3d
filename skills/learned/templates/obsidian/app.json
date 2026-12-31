@@ -1,0 +1,5 @@
+{
+  "userIgnoreFilters": ["_archive", "tools/lesson-audio/cache"],
+  "showUnsupportedFiles": true,
+  "alwaysUpdateLinks": true
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-accent="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{COURSE_TITLE}} · Brand</title>
+<meta name="learned-course" content="{{COURSE_SLUG}}">
+<meta name="learned-lesson" content="brand">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/learned.css">
+<script src="assets/learned.js"></script>
+<style>
+  /* Preview layout only. Every colour, font and radius comes from theme.css. */
+  .bp { max-width: 64rem; margin: 0 auto; padding: 20px 16px 48px; }
+  .bp-grid { display: grid; gap: 16px; }
+  @media (min-width: 860px) { .bp-grid { grid-template-columns: 1.15fr 1fr; } }
+  .bp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .bp-word { display: flex; align-items: center; gap: 14px; }
+  .bp-word .bp-logo { width: 64px; height: 64px; color: var(--brand); flex: none; }
+  .bp-word h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.6rem); }
+  .bp-word p { margin: 2px 0 0; color: var(--ink-soft); }
+  .bp-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .bp-sw { border-radius: 12px; height: 64px; display: flex; align-items: flex-end; padding: 6px; border: 1px solid var(--rule); }
+  /* the label sits on a small surface chip, so it reads on any swatch in light and dark */
+  .bp-sw span { padding: 2px 6px; border-radius: 6px; background: var(--surface); color: var(--ink); font: 500 .66rem/1.2 var(--font-mono); box-shadow: 0 0 0 1px var(--rule); }
+  .bp-accents { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+  .bp-accents span { height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--on-accent); font: 600 .75rem var(--font-mono); }
+  .bp-type h2 { margin-bottom: .2rem; }
+  .bp-type .mono { font-family: var(--font-mono); font-size: .9rem; color: var(--ink-soft); }
+  .bp-motif { height: 120px; border-radius: var(--radius-lg); background: var(--surface); position: relative; overflow: hidden; border: 1px solid var(--rule); }
+  .bp-motif::before { content: ""; position: absolute; inset: 0; background-image: var(--motif); background-size: 48px 48px; opacity: var(--motif-opacity); }
+  .bp-motif .bp-logo-big { position: absolute; right: 18px; bottom: 14px; width: 88px; height: 88px; color: var(--brand); }
+  .bp-world li { margin-bottom: .3rem; }
+</style>
+</head>
+<body>
+<div class="bp">
+  <div class="bp-top">
+    <div class="bp-word">
+      <svg class="bp-logo" data-learned-logo role="img" aria-label="{{COURSE_TITLE}} logo"></svg>
+      <div><h1>{{COURSE_TITLE}}</h1><p>FILL: tagline, in the topic's own voice.</p></div>
+    </div>
+    <button class="l-iconbtn" type="button" id="bp-theme" aria-label="Switch light or dark">◐</button>
+  </div>
+
+  <div class="bp-grid">
+    <div>
+      <div class="l-card">
+        <span class="l-callout-title">Palette</span>
+        <div class="bp-swatches">
+          <div class="bp-sw" style="background:var(--bg)"><span>bg</span></div>
+          <div class="bp-sw" style="background:var(--surface)"><span>surface</span></div>
+          <div class="bp-sw" style="background:var(--brand)"><span>brand</span></div>
+          <div class="bp-sw" style="background:var(--brand-2)"><span>brand-2</span></div>
+        </div>
+        <div class="bp-accents" aria-label="Lesson accents">
+          <span style="background:var(--accent-1)">1</span><span style="background:var(--accent-2)">2</span>
+          <span style="background:var(--accent-3)">3</span><span style="background:var(--accent-4)">4</span>
+          <span style="background:var(--accent-5)">5</span><span style="background:var(--accent-6)">6</span>
+        </div>
+      </div>
+      <div class="l-card bp-type">
+        <span class="l-callout-title">Type</span>
+        <h2>FILL: a headline in the display face</h2>
+        <p>FILL: a body paragraph in the body face, written the way lessons will sound. Long enough to judge the measure and rhythm at phone width.</p>
+        <p class="mono">mono · 0123456789 · FILL: a formula or code sample</p>
+      </div>
+      <div class="bp-motif" aria-hidden="true"><svg class="bp-logo-big" data-learned-logo></svg></div>
+    </div>
+    <div>
+      <div class="l-mcq" data-id="brand-sample" data-no-shuffle>
+        <span class="l-tag">Sample question</span>
+        <p class="l-q">FILL: a sample question from Lesson 01</p>
+        <button class="l-opt" data-correct>FILL: right answer</button>
+        <button class="l-opt">FILL: misconception</button>
+        <button class="l-opt">FILL: misconception</button>
+        <div class="l-why"><p>FILL: the why.</p></div>
+      </div>
+      <div class="l-links">
+        <a class="l-link" data-kind="video" data-pick href="#">
+          <span class="l-link-title">Videos look like this</span>
+          <span class="l-link-meta">Channel · 7:58</span>
+          <span class="l-link-why">Ranked, under 20 minutes, each one verified.</span>
+        </a>
+      </div>
+      <div class="l-card bp-world">
+        <span class="l-callout-title">Examples from your world</span>
+        <ul><li>FILL</li><li>FILL</li><li>FILL</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('bp-theme').addEventListener('click', function () {
+  var r = document.documentElement, dark = getComputedStyle(r).colorScheme === 'dark';
+  r.setAttribute('data-theme', dark ? 'light' : 'dark');
+});
+</script>
+</body>
+</html>

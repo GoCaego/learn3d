@@ -1,0 +1,51 @@
+{
+  "title": "Lesson 01 — Why Summer Isn't About Distance",
+  "artist": "Tilted Light",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "out": "Lessons/attachments/media/0001-why-summer-isn-t-about-distance.m4a",
+  "segments": [
+    {
+      "id": "01-open",
+      "chapter": "Why this matters",
+      "text": "Here's a question many people get wrong. Why is summer warm? The usual answer is that Earth is closer to the Sun in summer. It sounds right. It's wrong. In this lesson you'll turn the Earth in your hands, and see what really makes summer and winter.",
+      "pause": 1.0
+    },
+    {
+      "id": "02-myth",
+      "chapter": "The distance myth",
+      "text": "Start with a fact that breaks the usual answer. Earth is closest to the Sun in early January, about one hundred and forty seven million kilometres away. In early July it's farthest, about one hundred and fifty two million kilometres. So the Northern Hemisphere has its winter when Earth is closest. And the gap is only about three percent, far too small to make seasons.",
+      "pause": 1.0
+    },
+    {
+      "id": "03-idea",
+      "chapter": "The one idea",
+      "text": "Here is the real reason. Earth's axis, the line it spins around, is tilted about twenty three point four degrees. And it keeps pointing the same way all year, toward Polaris, the North Star. So as Earth goes around the Sun, first the northern half leans toward the light, then the southern half. Seasons come from the tilt, not the distance.",
+      "pause": 1.0
+    },
+    {
+      "id": "04-angles",
+      "chapter": "Every angle",
+      "text": "In the model, look at Earth in June from the side. The north end of the axis leans toward the Sun. Now imagine standing on the Sun and looking back. In June you see much more of the northern half, and the North Pole stays in sunlight all day. Six months later Earth is on the far side of its orbit. The axis still points the same way, so now the southern half leans into the light. That's why December is summer in Sydney and winter in Toronto.",
+      "pause": 1.0
+    },
+    {
+      "id": "05-light",
+      "chapter": "Low Sun, thin light",
+      "text": "Why does leaning toward the Sun make a place warmer? Two reasons. First, the light arrives more directly. Picture one beam of sunlight, a metre wide. When the Sun is high, it lands on about one square metre of ground. When the Sun is low, the same beam is stretched across a bigger patch, so each square metre gets less. At forty degrees north, the noon Sun is about seventy three degrees high in June, and only about twenty seven degrees high in December. In December, each square metre gets less than half the light it gets in June. Second, the leaning half has longer days, so it collects that light for more hours.",
+      "pause": 1.0
+    },
+    {
+      "id": "06-year",
+      "chapter": "Putting the year together",
+      "text": "Put it together around the orbit. At the June solstice, the north end leans toward the Sun. At the December solstice, it leans away. Halfway between are the equinoxes, in March and September, when neither end leans toward the Sun, and day and night are close to twelve hours across almost all of Earth.",
+      "pause": 1.0
+    },
+    {
+      "id": "07-close",
+      "chapter": "Try it yourself",
+      "text": "Now open the lesson and try it. Take the year apart and put it back together, then explain in your own words why Australia has summer while Canada has winter. If anything feels unclear, ask in your next session. That's how gaps get found.",
+      "pause": 0.5
+    }
+  ]
+}

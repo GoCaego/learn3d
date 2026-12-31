@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" class="l3d-page" data-accent="{{ACCENT}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson {{NN}} · {{TITLE}}</title>
+<meta name="learned-course" content="{{COURSE_SLUG}}">
+<meta name="learned-course-title" content="{{COURSE_TITLE}}">
+<meta name="learned-lesson" content="{{LESSON}}">
+<meta name="learned-port" content="{{PORT}}">
+<meta name="learn3d" content="2.11.1">
+<!-- backdrop motif for the wide-screen margins: rings (default) · track · lattice · waves · none (kit.md#wide-screens) -->
+<meta name="learn3d-backdrop" content="rings">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/learned.css">
+<link rel="stylesheet" href="assets/learn3d.css">
+<script src="assets/learned.js"></script>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/learn3d.js"></script>
+<!-- TOOLS: add only what this lesson also uses (kit.md#other-tools), e.g. KaTeX for equations. -->
+</head>
+<body>
+<main class="l-lesson">
+  <noscript><p class="l-callout is-warn l-noscript">This lesson needs JavaScript: it draws the 3D models, runs the questions, hides the answers until you try, and saves your progress. Turn JavaScript on and reload.</p></noscript>
+
+  <!-- 1 · START: hero, mission tie, outcomes, audio -->
+  <section class="l-screen" data-title="Start">
+    <header class="l-hero">
+      <svg class="l-hero-logo" data-learned-logo aria-hidden="true"></svg>
+      <p class="l-eyebrow">Lesson {{NN}} · Module {{MODULE}}</p>
+      <h1>{{TITLE}}</h1>
+      <p class="l-subtitle">FILL: one-line promise of what clicks by the end.</p>
+      <div class="l-meta-row"><span class="l-chip-meta">~15 min</span><span class="l-chip-meta">FILL: N 3D models</span><span class="l-chip-meta">FILL: N questions</span></div>
+    </header>
+    <div class="l-callout is-mission"><span class="l-callout-title">Why this matters to you</span>
+      <p>FILL: tie to MISSION.md, in the learner's world.</p></div>
+    <h2 class="l-subhead">By the end you can</h2>
+    <ul class="l-outcomes"><li>FILL: observable outcome</li><li>FILL: observable outcome</li></ul>
+    <div class="l-audio" data-src="media/{{LESSON}}-{{SLUG}}.m4a" data-key="{{LESSON}}-{{SLUG}}" data-title="Prefer to listen? The whole lesson as audio"></div>
+  </section>
+
+  <!-- 2 · GUESS FIRST: pretest, 2–4 MCQs. Mark the right option with data-correct; learned.js shuffles. -->
+  <section class="l-screen" data-title="Guess first">
+    <div class="l-pretest">
+      <h2>Guess first</h2>
+      <div class="l-mcq" data-id="pre1" data-concept="FILL: the idea it tests">
+        <p class="l-q">FILL: question</p>
+        <button class="l-opt" data-correct>FILL: right answer</button>
+        <button class="l-opt">FILL: real misconception</button>
+        <button class="l-opt">FILL: real misconception</button>
+        <div class="l-why"><p>FILL: why, in one or two sentences.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · THE ONE IDEA: one sentence, big. No 3D here: words first, then the model carries them. -->
+  <section class="l-screen" data-title="The one idea">
+    <h2 class="l-eyebrow">The one idea</h2>
+    <p class="l-big-idea">FILL: the idea in one sentence, with the key phrase in <em>em</em>.</p>
+    <p>FILL: ≤ 100 words unpacking it with an example from the learner's world.</p>
+  </section>
+
+  <!-- 4 · EXPLORE: the model, free to turn, every part tappable. The .l3d-key is the parts'
+       names and facts (readable without JS; the fact-check ledger cites it). -->
+  <section class="l-screen" data-title="Explore it">
+    <h2>FILL: screen heading</h2>
+    <p>FILL: one line telling the learner what to look for.</p>
+    <div class="l-3d" data-l3d="explore" data-height="380" aria-label="FILL: what the model shows">
+      <dl class="l3d-key">
+        <dt data-part="FILL-part-id">FILL: part name</dt><dd>FILL: one or two sourced sentences.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 5 · EVERY ANGLE: guided tour. Each li moves the camera (data-view), and may set
+       data-explode="0..1", data-cut="0..1|off", data-xray="on|off", data-focus="part-id". -->
+  <section class="l-screen" data-title="Every angle">
+    <h2>FILL: screen heading</h2>
+    <div class="l-3d" data-l3d="tour" data-height="360" aria-label="FILL: what the tour shows">
+      <ol class="l3d-steps">
+        <li data-view="reset">FILL: caption for the whole view</li>
+        <li data-view="FILL-view">FILL: caption for a new angle</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6 · CHANGE IT: predict first (an MCQ), then the slider shows what really happens. -->
+  <section class="l-screen" data-title="Change it">
+    <h2>FILL: screen heading</h2>
+    <div class="l-mcq" data-id="p1" data-concept="FILL: the idea it tests">
+      <p class="l-q">FILL: "Predict: if you increase X, what happens to Y?"</p>
+      <button class="l-opt" data-correct>FILL</button>
+      <button class="l-opt">FILL</button>
+      <button class="l-opt">FILL</button>
+      <div class="l-why"><p>FILL: now drag the slider and watch it happen.</p></div>
+    </div>
+    <div class="l-3d" data-l3d="change" data-height="340" aria-label="FILL: what the slider changes"></div>
+  </section>
+
+  <!-- 7 · BUILD IT: take the model apart and put it back (.l3d-build), or find a part (.l3d-find). -->
+  <section class="l-screen" data-title="Build it">
+    <h2>FILL: screen heading</h2>
+    <div class="l-3d" data-l3d="build" data-height="380" aria-label="FILL: what the learner builds">
+      <dl class="l3d-key">
+        <dt data-part="FILL-part-id">FILL: part name</dt><dd>FILL: one sourced sentence.</dd>
+      </dl>
+      <div class="l3d-build" data-id="b1" data-concept="FILL: the idea it tests">
+        <p class="l-q">FILL: "Take it apart, then drag every part back where it belongs."</p>
+        <div class="l-why"><p>FILL: why the parts go where they go.</p></div>
+      </div>
+      <div class="l3d-find" data-id="f1" data-concept="FILL: the idea it tests" data-answer="FILL-part-id">
+        <p class="l-q">FILL: "Tap the part that…"</p>
+        <div class="l-why"><p>FILL: why that part.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · EXPLAIN IT: self-explanation about what the models showed. -->
+  <section class="l-screen" data-title="Explain it">
+    <h2>Explain it</h2>
+    <div class="l-explain" data-id="ex1" data-concept="FILL: the idea it tests">
+      <p class="l-q">FILL: "In your own words, why…"</p>
+      <div class="l-model"><p>FILL: expert explanation, 2–4 sentences.</p></div>
+      <ul class="l-keypoints"><li>FILL: key point</li><li>FILL: key point</li></ul>
+    </div>
+  </section>
+
+  <!-- 9 · CHECK: recall first, then MCQ; 1–2 interleaved review items in .l-review[data-from]. -->
+  <section class="l-screen" data-title="Check">
+    <h2>Check yourself</h2>
+    <div class="l-recall" data-id="r1" data-concept="FILL: the idea it tests">
+      <p class="l-q">FILL: production prompt</p>
+      <div class="l-answer"><p>FILL: model answer</p></div>
+    </div>
+    <div class="l-mcq" data-id="q1" data-concept="FILL: the idea it tests">
+      <p class="l-q">FILL: question (different from the pretest, same idea)</p>
+      <button class="l-opt" data-correct>FILL</button>
+      <button class="l-opt">FILL</button>
+      <button class="l-opt">FILL</button>
+      <div class="l-why"><p>FILL</p></div>
+    </div>
+  </section>
+
+  <!-- 10 · GO FURTHER: 2–4 verified videos (one data-pick), tool cards, primary source. -->
+  <section class="l-screen" data-title="Go further">
+    <h2>Go further</h2>
+    <div class="l-links">
+      <a class="l-link" data-kind="video" data-pick href="https://www.youtube.com/watch?v=FILL">
+        <span class="l-link-title">FILL: exact title</span>
+        <span class="l-link-meta">FILL: channel · m:ss</span>
+        <span class="l-link-why">FILL: what it adds</span>
+      </a>
+    </div>
+    <a class="l-source" href="FILL">
+      <span class="l-callout-title">Primary source</span>
+      <span class="l-source-title">FILL: the single best source</span>
+      <p class="l-small">FILL: why this one.</p>
+    </a>
+  </section>
+
+  <!-- 11 · FINISH -->
+  <section class="l-screen" data-title="Finish">
+    <h2>How did it go?</h2>
+    <div class="l-finish"></div>
+    <div class="l-callout is-tip"><span class="l-callout-title">Ask your teacher</span>
+      <p>Anything unclear? Ask Claude in your course session. Questions are how gaps get found.</p></div>
+  </section>
+
+</main>
+<script type="module">
+/* Lesson-specific 3D only. One L3D.view / L3D.flow / L3D.physics per [data-l3d]; kit.md has the API.
+   Pick a style per view by its job (pedagogy3d.md#styles): { style: 'blueprint' | 'clay' | 'diorama' | 'holo' | 'riso' },
+   L3D.flow for arrows-between-boxes ideas, L3D.physics for forces and limits. Mix styles across the lesson.
+   Colour with semantic tokens first (--skin-1…10, --hair-1…6, --fabric-1…4, --wood, --metal, --paper, --floor, --wall),
+   brand accents (--accent-1…6) for emphasis. A place gets k.room, k.table({ chairs: 'auto' }), props and k.person / k.crowd.
+   VOICED BEATS (pedagogy3d.md#beats): at least one every 2–3 screens, 5 in a 15-screen lesson, on these same views.
+   This scaffold has four: Hook + Recap on explore, Tour on tour, What if on change. `L3 walk {{NN}} <view> --label <Label>
+   --pattern stations` writes each one's cue block and Jenny/Kyle segments; `L3 walk {{NN}} --build` makes all the audio.
+   Never a voiced beat on riso. Sizes in scene units (metres for people and rooms); log real proportions in the ledger. */
+const { THREE } = L3D;
+
+L3D.view('explore', (k) => {
+  // FILL: build the model; register every tappable part with k.part('id', mesh)
+  k.narrate([
+    { label: 'Hook', concept: 'FILL', audio: 'media/{{LESSON}}-{{SLUG}}-walk-explore-hook.m4a', cues: [
+      { seg: 'w1', at: 0, view: 'reset', focus: '', caption: 'FILL: what the learner is looking at' },
+      { seg: 'w2', at: 0.2, focus: 'FILL-part-id', caption: 'FILL', shot: { type: 'push', to: 'FILL-part-id', dur: 2.4 } },
+    ] },
+    { label: 'Recap', concept: 'FILL', audio: 'media/{{LESSON}}-{{SLUG}}-walk-explore-recap.m4a', cues: [
+      { seg: 'w1', at: 0, view: 'reset', focus: '', caption: 'FILL: the one idea again', shot: { type: 'orbit', around: [0, 0, 0], deg: 120, dur: 6 } },
+    ] },
+  ]);
+}, { style: 'blueprint', explode: true });
+
+L3D.view('tour', (k) => {
+  // FILL: model + k.views({ name: { pos: [x, y, z], target: [x, y, z], label: 'Name' } })
+  k.replay({ label: 'Tour', concept: 'FILL', audio: 'media/{{LESSON}}-{{SLUG}}-walk-tour.m4a', reset: (k) => { /* FILL: put the scene back */ }, steps: [
+    { title: 'FILL', text: 'FILL', focus: 'FILL-part-id', shot: { type: 'push', to: 'FILL-part-id', dist: 3, dur: 2.2 } },
+  ] });
+}, {});
+
+L3D.view('change', (k) => {
+  // FILL: model + k.slider({ label, min, max, value, unit, onInput: (v) => { ... } })
+  k.narrate({ label: 'What if', concept: 'FILL', audio: 'media/{{LESSON}}-{{SLUG}}-walk-change-what-if.m4a', cues: [
+    { seg: 'w1', at: 0, view: 'reset', caption: 'FILL: what changing it does', do: (k, o) => { /* FILL: move the slider's value, honouring o.instant */ } },
+  ] });
+}, {});
+
+L3D.view('build', (k) => {
+  // FILL: parts + k.slot('id', [x, y, z]) for each part the learner places
+}, {});
+</script>
+</body>
+</html>

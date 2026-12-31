@@ -1,0 +1,9 @@
+Kokoro-82M text-to-speech model (kokoro-v1.0.onnx, voices-v1.0.bin)
+Model weights by hexgrad, https://huggingface.co/hexgrad/Kokoro-82M
+Licensed under the Apache License, Version 2.0 (kokoro-82M-LICENSE.txt in this folder).
+
+Learn3D courses do NOT ship the model. They ship audio files that the model generated on the
+author's computer; generated speech carries no licence obligation of its own. Every narration
+is labelled "AI narration (Kokoro-82M, Apache-2.0)" in the course credits and in the m4a tags.
+The Python runtime that calls the model is kokoro-onnx (MIT, kokoro-onnx-LICENSE.txt), a build tool
+that also stays on the author's computer.

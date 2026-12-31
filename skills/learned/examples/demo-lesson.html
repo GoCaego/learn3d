@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-accent="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 01 · Why Rockets Push</title>
+<meta name="learned-course" content="escape-velocity">
+<meta name="learned-course-title" content="Escape Velocity">
+<meta name="learned-lesson" content="0001">
+<meta name="learned-port" content="8710">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/learned.css">
+<script src="assets/learned.js"></script>
+<!-- TOOLS (this lesson): KaTeX for the maths, p5 for the one simulation (the scene runs on learned.js) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js" defer></script>
+</head>
+<body>
+<main class="l-lesson">
+
+  <section class="l-screen" data-title="Start">
+    <header class="l-hero">
+      <svg class="l-hero-logo" aria-hidden="true" data-learned-logo xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><circle cx="24" cy="40" r="13" fill="currentColor"/><path d="M6 54 C 20 52, 40 34, 52 12" stroke="var(--brand-2, #ff6a2b)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 6.5"/><path d="M52 6 L58 18 L52 15.5 L46 18 Z" fill="var(--brand-2, #ff6a2b)" transform="rotate(28 52 12)"/></svg>
+      <p class="l-eyebrow">Lesson 01 · Module 1 · Getting off the ground</p>
+      <h1>Why Rockets Push</h1>
+      <p class="l-subtitle">In empty space there is nothing to push against. A rocket speeds up anyway. Here is how.</p>
+      <div class="l-meta-row"><span class="l-chip-meta">~12 min</span><span class="l-chip-meta">12 questions</span><span class="l-chip-meta">1 simulation</span></div>
+    </header>
+    <div class="l-callout is-mission"><span class="l-callout-title">Why this matters to you</span>
+      <p>You want to explain to friends, accurately, how a rocket gets to orbit. Everything later in the course rests on this one move: <strong>a rocket throws mass backwards to go forwards.</strong></p></div>
+    <h3>By the end you can</h3>
+    <ul class="l-outcomes">
+      <li>Say what a rocket pushes on in empty space, and why it needs no air.</li>
+      <li>Work out how fast a probe moves after it throws gas out, from momentum alone.</li>
+      <li>Name the two things that set how much speed a rocket gets from its fuel.</li>
+    </ul>
+    <div class="l-audio" data-src="media/0001-why-rockets-push.m4a" data-key="0001-why-rockets-push" data-title="Prefer to listen? This lesson as audio"></div>
+  </section>
+
+  <section class="l-screen" data-title="Guess first">
+    <div class="l-pretest">
+      <h2>Guess first</h2>
+      <div class="l-mcq" data-id="pre1">
+        <p class="l-q">In empty space, what does a rocket push against?</p>
+        <button class="l-opt" data-correct>The exhaust gas it throws out</button>
+        <button class="l-opt">The vacuum of space around it</button>
+        <button class="l-opt">The launch pad it left behind</button>
+        <div class="l-why"><p>The engine pushes gas backwards, and the gas pushes the rocket forwards. A vacuum cannot push on anything, and the launch pad is long gone.</p></div>
+      </div>
+      <div class="l-mcq" data-id="pre2">
+        <p class="l-q">Two skaters at rest push apart. One has twice the mass. Who moves faster?</p>
+        <button class="l-opt" data-correct>The lighter one, twice as fast</button>
+        <button class="l-opt">Both move at the same speed</button>
+        <button class="l-opt">The heavier one, twice as fast</button>
+        <div class="l-why"><p>They get equal and opposite pushes for the same time, so equal momentum. Half the mass needs twice the speed to carry the same momentum.</p></div>
+      </div>
+      <div class="l-mcq" data-id="pre3">
+        <p class="l-q">Where does a rocket engine work better?</p>
+        <button class="l-opt" data-correct>In space, with no air in the way</button>
+        <button class="l-opt">In air, which gives it a push</button>
+        <button class="l-opt">The same in both, air is irrelevant</button>
+        <div class="l-why"><p>NASA puts it plainly: rockets work better in space than in air, because air gets in the way of the exhaust leaving the nozzle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-screen" data-title="Before we start">
+    <p class="l-eyebrow">Before we start</p>
+    <h2>Mass is not weight</h2>
+    <p><strong>Mass</strong> is how much stuff something is made of, measured in kilograms. It is the same on Earth, on the Moon and floating in a space station.</p>
+    <p><strong>Weight</strong> is the pull of gravity on that mass. An astronaut on the space station feels weightless, but a 1 kg bag of flour is still 1 kg of stuff: it still takes the same shove to get it moving.</p>
+    <div class="l-callout is-tip"><span class="l-callout-title">Why it matters here</span><p>Rockets are about <strong>mass</strong>: how much you throw, and how much is left to move. Gravity comes later in the course.</p></div>
+  </section>
+
+  <section class="l-screen" data-title="The one idea">
+    <p class="l-eyebrow">The one idea</p>
+    <p class="l-big-idea">A rocket moves forwards by <em>throwing mass backwards</em>. It pushes on its own exhaust.</p>
+    <p>Sit on a wheeled office chair holding a fire extinguisher and fire it forwards: you roll backwards. Nothing behind you is doing the pushing. You push the foam, the foam pushes you.</p>
+    <p>That is Newton's third law: every push comes in an equal and opposite pair. A rocket engine is that chair, made enormous: it throws hot gas out of the back thousands of times a second, and every bit of gas pushes the rocket forward as it goes. In the language of physics, the gas carries <dfn title="Mass times velocity. Direction matters: momentum to the left cancels momentum to the right.">momentum</dfn> backwards, so the rocket must gain the same amount forwards.</p>
+  </section>
+
+  <section class="l-screen" data-title="See it">
+    <h2>Watch the momentum balance</h2>
+    <div class="l-scene" data-id="scene1" aria-label="A rocket throws gas backwards and moves forwards; total momentum stays zero">
+      <svg class="l-stage" viewBox="0 0 360 190" role="img" aria-hidden="true">
+        <g fill="var(--ink-faint)" opacity=".55"><circle cx="24" cy="22" r="1.2"/><circle cx="96" cy="40" r=".9"/><circle cx="150" cy="16" r="1.4"/><circle cx="230" cy="34" r="1"/><circle cx="318" cy="20" r="1.3"/><circle cx="300" cy="168" r="1"/><circle cx="40" cy="170" r="1.1"/><circle cx="200" cy="176" r=".8"/></g>
+        <text x="180" y="38" text-anchor="middle">total momentum = 0</text>
+        <g id="trail" opacity="0" fill="var(--brand-2)"><circle cx="150" cy="95" r="2"/><circle cx="170" cy="95" r="1.6"/><circle cx="190" cy="95" r="1.2"/><circle cx="206" cy="95" r="1"/></g>
+        <g id="gas" fill="var(--brand-2)">
+          <circle class="puff" cx="112" cy="95" r="7"/><circle class="puff" cx="110" cy="88" r="5"/><circle class="puff" cx="110" cy="102" r="5"/><circle class="puff" cx="106" cy="95" r="4"/>
+        </g>
+        <g id="rocket">
+          <path d="M126 82 L112 68 L144 82 Z" fill="var(--accent)"/><path d="M126 108 L112 122 L144 108 Z" fill="var(--accent)"/>
+          <rect x="116" y="82" width="74" height="26" rx="9" fill="var(--brand)"/>
+          <path d="M188 82 L214 95 L188 108 Z" fill="var(--brand)"/>
+          <circle cx="170" cy="95" r="5.5" fill="var(--surface)"/>
+        </g>
+        <g id="arrows" opacity="0" stroke-width="3" stroke-linecap="round">
+          <path d="M104 150 H34 M34 150 l9 -6 M34 150 l9 6" stroke="var(--brand-2)" fill="none"/>
+          <path d="M226 150 H296 M296 150 l-9 -6 M296 150 l-9 6" stroke="var(--brand)" fill="none"/>
+          <text x="69" y="172" text-anchor="middle" stroke="none">gas: −p</text>
+          <text x="261" y="172" text-anchor="middle" stroke="none">rocket: +p</text>
+        </g>
+      </svg>
+      <ol class="l-steps">
+        <li>At rest. Rocket plus fuel: total momentum zero.</li>
+        <li>The engine throws a burst of gas backwards, fast.</li>
+        <li>The rocket moves forwards. The two momenta are equal and opposite: still zero in total.</li>
+        <li>Thousands of bursts a second add up to a steady push. That push is thrust.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="l-screen" data-title="Worked example">
+    <h2>Work it out from momentum</h2>
+    <p>A space probe has a total mass of 1,000 kg, fuel included. It is sitting still. Its engine throws 10 kg of gas backwards at 2,000 m/s. How fast does the probe move?</p>
+    <div class="l-worked">
+      <ol>
+        <li><strong>Before:</strong> nothing moves, so total momentum is zero: \(p_\text{before} = 0\).</li>
+        <li><strong>After:</strong> the gas and the probe (now 990 kg) both move, and their momenta must still add to zero: $$m_\text{gas}\,v_\text{gas} + m_\text{probe}\,v_\text{probe} = 0$$</li>
+        <li><strong>Put the numbers in</strong>, with backwards as negative: $$\begin{aligned} &10 \times (-2000) + 990\,v = 0 \\ &v = \frac{20\,000}{990} \\ &v \approx 20.2 \text{ m/s} \end{aligned}$$</li>
+        <li data-id="w1"><p class="l-q">The probe throws <strong>20 kg</strong> of gas instead, at the same 2,000 m/s. How fast does it move?</p>
+          <div class="l-answer"><p>$$\begin{aligned} &20 \times (-2000) + 980\,v = 0 \\ &v = \frac{40\,000}{980} \\ &v \approx 40.8 \text{ m/s} \end{aligned}$$</p></div></li>
+        <li data-id="w2"><p class="l-q">Double the gas gave a little <em>more</em> than double the speed (40.8, not 40.4). Why?</p>
+          <div class="l-answer"><p>The probe left behind is lighter (980 kg instead of 990 kg), so the same momentum moves it a bit faster. Every bit of fuel thrown makes the next bit more effective.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="l-screen" data-title="Try it">
+    <h2>Fire it yourself</h2>
+    <p>Each burst throws 10 kg of gas out of a 1,000 kg rocket. Fire bursts and watch the speed add up. Then change the exhaust speed and reset.</p>
+    <div class="l-sim" id="sim1" aria-label="Rocket simulation: fire bursts of exhaust and watch the speed grow"></div>
+    <div class="l-row l-sim-controls">
+      <button class="l-btn is-small" type="button" id="sim-fire">Fire a burst</button>
+      <button class="l-btn is-small is-soft" type="button" id="sim-fire10">Fire 10</button>
+      <button class="l-btn is-small is-ghost" type="button" id="sim-reset">Reset</button>
+      <label class="l-small" for="sim-ve">Exhaust speed <strong id="sim-ve-out">2,000</strong> m/s</label>
+      <input type="range" id="sim-ve" min="1000" max="4000" step="500" value="2000">
+    </div>
+    <p class="l-small" id="sim-read" aria-live="polite">Speed 0 m/s · fuel left 600 kg</p>
+    <p>Add up enough tiny bursts and you get the <strong>rocket equation</strong>, which NASA's Glenn Research Center writes for an ideal rocket as:</p>
+    <p>$$\Delta v = v_e \,\ln\frac{m_\text{full}}{m_\text{empty}}$$</p>
+    <p>Only two things set the speed a rocket gains: how fast the exhaust leaves (\(v_e\)) and how much of the rocket is fuel (the mass ratio). The \(\ln\) is why rockets are mostly fuel: it grows slowly. That is Lesson 03.</p>
+  </section>
+
+  <section class="l-screen" data-title="Explain it">
+    <h2>Explain it</h2>
+    <div class="l-explain" data-id="ex1">
+      <p class="l-q">A friend says: "Rockets can't work in space, there's nothing to push against." In your own words, what do you tell them?</p>
+      <div class="l-model"><p>A rocket doesn't need anything to push against: it pushes on its own exhaust. The engine throws gas backwards and the gas pushes back on the rocket with an equal and opposite force. Momentum given to the gas going backwards equals momentum gained by the rocket going forwards. Air isn't needed, and it actually gets in the way.</p></div>
+      <ul class="l-keypoints">
+        <li>The rocket pushes on its own exhaust</li>
+        <li>The exhaust pushes back equally (third law)</li>
+        <li>Gas momentum backwards = rocket momentum forwards</li>
+        <li>No air needed; air even gets in the way</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="l-screen" data-title="Check">
+    <h2>Check yourself</h2>
+    <div class="l-recall" data-id="r1">
+      <p class="l-q">From memory: which two things decide how much speed a rocket gets from its fuel?</p>
+      <div class="l-answer"><p>The <strong>exhaust speed</strong> (\(v_e\)) and the <strong>mass ratio</strong>: full mass divided by empty mass.</p></div>
+    </div>
+    <div class="l-mcq" data-id="q1">
+      <p class="l-q">A new engine throws its gas out twice as fast, with the same amount of fuel. The rocket's change in speed is…</p>
+      <button class="l-opt" data-correct>Twice as big as before</button>
+      <button class="l-opt">Four times as big as before</button>
+      <button class="l-opt">Exactly the same as before</button>
+      <div class="l-why"><p>In \(\Delta v = v_e \ln(m_\text{full}/m_\text{empty})\), speed change is directly proportional to exhaust speed. Double \(v_e\), double \(\Delta v\). Four times would be true for energy, not momentum.</p></div>
+    </div>
+    <div class="l-mcq" data-id="q2">
+      <p class="l-q">Why does a rocket in deep space speed up when its engine fires?</p>
+      <button class="l-opt" data-correct>Its own exhaust pushes back on it</button>
+      <button class="l-opt">The vacuum ahead pulls it forward</button>
+      <button class="l-opt">Distant gravity drags it along</button>
+      <div class="l-why"><p>Every force comes in a pair. The engine pushes gas back; the gas pushes the rocket forward. A vacuum cannot pull, and gravity is not what the engine is doing.</p></div>
+    </div>
+    <div class="l-mcq" data-id="q3">
+      <p class="l-q">A 100 kg skater, standing still on ice, throws a 5 kg ball forwards at 10 m/s. The skater moves…</p>
+      <button class="l-opt" data-correct>Backwards at 0.5 m/s</button>
+      <button class="l-opt">Forwards at 0.5 m/s</button>
+      <button class="l-opt">Backwards at 10 m/s</button>
+      <button class="l-opt">Backwards at 2 m/s</button>
+      <div class="l-why"><p>Ball momentum: 5 × 10 = 50 kg·m/s forwards. The skater needs 50 backwards: 50 ÷ 100 = 0.5 m/s. Same move as the probe, different numbers.</p></div>
+    </div>
+    <div class="l-match" data-id="m1">
+      <p class="l-q">Match each push to the push that comes back.</p>
+      <ul>
+        <li><span>Engine pushes gas back</span><span>Gas pushes rocket forward</span></li>
+        <li><span>Hose sprays water out</span><span>Water kicks the hose back</span></li>
+        <li><span>Swimmer pushes the wall</span><span>Wall pushes swimmer away</span></li>
+        <li><span>You throw a heavy book</span><span>Your chair rolls backwards</span></li>
+      </ul>
+    </div>
+    <div class="l-order" data-id="o1">
+      <p class="l-q">Put the chain of cause and effect in order.</p>
+      <ol>
+        <li>Fuel burns into hot, high-pressure gas</li>
+        <li>The gas rushes out of the nozzle</li>
+        <li>The gas pushes back on the engine</li>
+        <li>The rocket speeds up the other way</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="l-screen" data-title="Do it for real">
+    <h2>Feel it in your own chair</h2>
+    <p>Two minutes, no equipment beyond what is around you. Clear space behind you first.</p>
+    <ol class="l-do" data-id="do1">
+      <li>Sit on a wheeled office chair with your feet off the floor.</li>
+      <li>Hold something heavy and soft, like a pillow or a bag of laundry.</li>
+      <li>Throw it hard, straight forwards. Notice which way you roll, and how far.</li>
+      <li>Throw something lighter just as hard. Do you roll less? That is the mass in the momentum.</li>
+    </ol>
+    <div class="l-callout"><span class="l-callout-title">Tell Claude next session</span><p>Which way you rolled, and what changed with the lighter object. That closes the loop on today's idea.</p></div>
+  </section>
+
+  <section class="l-screen" data-title="Go further">
+    <h2>Go further</h2>
+    <p class="l-small">Ranked. If you only have three minutes, watch the first.</p>
+    <div class="l-links">
+      <a class="l-link" data-kind="video" data-pick href="https://www.youtube.com/watch?v=dCF--YOjiOw">
+        <span class="l-link-title">STEMonstrations: Newton's Third Law of Motion</span>
+        <span class="l-link-meta">NASA Johnson · 3:08</span>
+        <span class="l-link-why">Astronauts on the space station push off things with no ground and no air: today's idea, filmed where it matters.</span>
+      </a>
+      <a class="l-link" data-kind="video" href="https://www.youtube.com/watch?v=-BsrzO7aXNs">
+        <span class="l-link-title">Rockets in a Vacuum Chamber - Newton's third law of motion Visualized</span>
+        <span class="l-link-meta">Warped · 15:45</span>
+        <span class="l-link-why">The direct test of "nothing to push against": rockets fired with the air pumped out.</span>
+      </a>
+      <a class="l-link" data-kind="video" href="https://www.youtube.com/watch?v=-73MZsj8bVI">
+        <span class="l-link-title">Neil deGrasse Tyson Explains the Rocket Equation</span>
+        <span class="l-link-meta">StarTalk · 15:11</span>
+        <span class="l-link-why">A longer look at the equation from the Try it screen. Useful before Lesson 03.</span>
+      </a>
+      <a class="l-link" data-kind="tool" href="https://phet.colorado.edu/en/simulations/forces-and-motion-basics">
+        <span class="l-link-title">PhET: Forces and Motion: Basics</span>
+        <span class="l-link-meta">PhET Interactive Simulations · free, in the browser</span>
+        <span class="l-link-why">Push carts and watch forces balance; good practice for thinking in pushes and pairs.</span>
+      </a>
+    </div>
+    <a class="l-source" href="https://www.grc.nasa.gov/www/k-12/rocket/TRCRocket/rocket_principles.html">
+      <span class="l-callout-title">Primary source</span>
+      <span class="l-source-title">NASA Glenn Research Center: Rocket Principles</span>
+      <p class="l-small">Newton's three laws applied to rockets, by NASA, including why rockets work better in space than in air. The equation comes from NASA Glenn's <span>Ideal Rocket Equation</span> page.</p>
+    </a>
+  </section>
+
+  <section class="l-screen" data-title="Finish">
+    <h2>How did it go?</h2>
+    <div class="l-finish"></div>
+    <div class="l-callout is-tip"><span class="l-callout-title">Ask your teacher</span>
+      <p>Anything unclear? Ask Claude in your course session. Questions are how gaps get found.</p></div>
+  </section>
+
+</main>
+<script>
+Learned.scene('scene1', function (tl, el) {
+  var q = function (s) { return el.querySelector(s); };
+  var puffs = el.querySelectorAll('.puff');
+  tl.addLabel('s1')
+    .fromTo(puffs, { x: 0, opacity: 0 }, { x: -78, opacity: 1, duration: 0.9, stagger: 0.06, ease: 'power2.out' })
+    .addLabel('s2')
+    .to(q('#rocket'), { x: 58, duration: 1.1, ease: 'power1.inOut' })
+    .fromTo(q('#arrows'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, '<0.3')
+    .addLabel('s3')
+    .to(puffs, { x: -150, opacity: 0, duration: 0.6 })
+    .to(q('#trail'), { opacity: 1, duration: 0.3 }, '<')
+    .to(q('#rocket'), { x: 128, duration: 1.3, ease: 'power2.in' }, '<')
+    .addLabel('s4');
+});
+
+Learned.whenVisible('#sim1', function (host) {
+  var M0 = 1000, DRY = 400, DM = 10;
+  var m, v, x, bursts, puffs, ve = 2000;
+  var read = document.getElementById('sim-read');
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-GB'); };
+  function reset() { m = M0; v = 0; x = 40; bursts = 0; puffs = []; show(); }
+  function show() {
+    var ideal = ve * Math.log(M0 / m);
+    read.textContent = 'Speed ' + fmt(v) + ' m/s · fuel left ' + fmt(m - DRY) + ' kg' +
+      (bursts ? ' · rocket equation says ' + fmt(ideal) + ' m/s' : '');
+  }
+  function fire() {
+    if (m - DM < DRY) return false;
+    v += ve * DM / (m - DM);           // momentum: 0 = DM(-ve) + (m - DM) dv
+    m -= DM; bursts++;
+    for (var i = 0; i < 6; i++) puffs.push({ x: 0, y: (Math.random() - 0.5) * 14, life: 1, s: 1 + Math.random() });
+    show(); return true;
+  }
+  reset();
+  var sk = new p5(function (p) {
+    p.setup = function () { p.createCanvas(host.clientWidth, 200).parent(host); if (Learned.reducedMotion) p.frameRate(10); };
+    p.windowResized = function () { p.resizeCanvas(host.clientWidth, 200); };
+    p.draw = function () {
+      p.background(Learned.token('--surface-2'));
+      var w = p.width, cy = 100;
+      x += v * 0.002; if (x > w + 40) x = -60;
+      p.noStroke(); p.fill(Learned.token('--brand-2'));
+      puffs.forEach(function (pf) { pf.x -= 3 * pf.s; pf.life -= 0.03; p.circle(x - 30 + pf.x, cy + pf.y, 9 * Math.max(pf.life, 0)); });
+      puffs = puffs.filter(function (pf) { return pf.life > 0; });
+      p.fill(Learned.token('--brand'));
+      p.rect(x - 30, cy - 12, 56, 24, 8); p.triangle(x + 26, cy - 12, x + 46, cy, x + 26, cy + 12);
+      p.fill(Learned.token('--accent'));
+      p.triangle(x - 26, cy - 12, x - 36, cy - 24, x - 12, cy - 12); p.triangle(x - 26, cy + 12, x - 36, cy + 24, x - 12, cy + 12);
+      p.fill(Learned.token('--ink-soft')); p.textFont(Learned.token('--font-mono')); p.textSize(12);
+      p.text(fmt(v) + ' m/s', 12, 20);
+      var fuelW = (w - 24) * (m - DRY) / (M0 - DRY);
+      p.fill(Learned.token('--rule')); p.rect(12, 182, w - 24, 6, 3);
+      p.fill(Learned.token('--accent')); p.rect(12, 182, fuelW, 6, 3);
+    };
+  });
+  document.getElementById('sim-fire').addEventListener('click', function () { fire(); });
+  document.getElementById('sim-fire10').addEventListener('click', function () { for (var i = 0; i < 10; i++) fire(); });
+  document.getElementById('sim-reset').addEventListener('click', reset);
+  var veIn = document.getElementById('sim-ve');
+  veIn.addEventListener('input', function () { ve = +veIn.value; document.getElementById('sim-ve-out').textContent = fmt(ve); reset(); });
+});
+</script>
+</body>
+</html>

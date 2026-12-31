@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round">
+  <!-- a bus bar, a drop and the transformer symbol: two windings, high voltage above, the stepped side below -->
+  <path d="M7 11H57M32 11V19" stroke="currentColor" stroke-width="4"/>
+  <circle cx="32" cy="28.5" r="9.5" stroke="currentColor" stroke-width="4"/>
+  <circle cx="32" cy="41.5" r="9.5" stroke="var(--brand-2, #b45309)" stroke-width="4"/>
+  <path d="M32 51V57" stroke="var(--brand-2, #b45309)" stroke-width="4"/>
+</svg>

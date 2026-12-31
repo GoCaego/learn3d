@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn3d Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#16181d; --muted:#5c6270; --line:#e3e1da;
+  --accent:#0f6b66; --accent-soft:#e2f0ee; --warm:#c2622d; --warm-soft:#f8e9df;
+  --code:#f0eee8; --shadow:0 1px 2px rgba(20,20,30,.05),0 8px 28px rgba(20,20,30,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1115; --card:#171a20; --ink:#eceef2; --muted:#9aa1ae; --line:#272b33;
+  --accent:#4cc3b9; --accent-soft:#12302e; --warm:#e88b57; --warm-soft:#33221a;
+  --code:#1e222a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --card:#171a20; --ink:#eceef2; --muted:#9aa1ae; --line:#272b33;
+  --accent:#4cc3b9; --accent-soft:#12302e; --warm:#e88b57; --warm-soft:#33221a;
+  --code:#1e222a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 96px}
+header.hero{padding:72px 0 40px}
+.eyebrow{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(36px,7vw,60px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.03em;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);max-width:640px;margin:0}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+nav.toc a{font:500 13px/1 Inter,sans-serif;color:var(--ink);text-decoration:none;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin-top:56px;scroll-margin-top:24px}
+h2{font:600 28px/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2 .n{font:500 13px "JetBrains Mono",monospace;color:var(--accent);display:block;margin-bottom:8px;letter-spacing:.08em}
+h3{font:600 18px/1.3 "Space Grotesk",sans-serif;margin:28px 0 8px}
+p{margin:10px 0}
+a{color:var(--accent);text-underline-offset:3px}
+pre,table{max-width:100%}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px}
+.grid .card h3{margin-top:0;font-size:16px}
+.grid .card p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.ic{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:12px}
+.ic svg{width:18px;height:18px}
+.callout{border-radius:14px;padding:16px 18px;margin:18px 0;background:var(--accent-soft);border:1px solid transparent}
+.callout.warm{background:var(--warm-soft)}
+.callout b{display:block;font:600 14px Inter,sans-serif;margin-bottom:2px}
+.callout p{margin:0;font-size:15px}
+code,kbd{font:500 .88em "JetBrains Mono",monospace;background:var(--code);padding:2px 6px;border-radius:6px}
+pre{font:400 14px/1.6 "JetBrains Mono",monospace;background:var(--code);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:18px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 52px;border-left:1px solid var(--line);margin-left:17px}
+ol.steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:-17px;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:600 14px "Space Grotesk",sans-serif;color:var(--accent)}
+ol.steps>li>b{display:block;font:600 16px "Space Grotesk",sans-serif;margin-bottom:2px}
+ol.steps p{margin:4px 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td:first-child{white-space:nowrap}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 10px;box-shadow:var(--shadow)}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0;padding:0;list-style:none;counter-reset:sc}
+.screens li{counter-increment:sc;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.screens li::before{content:counter(sc,decimal-leading-zero);display:block;font:500 11px "JetBrains Mono",monospace;color:var(--accent);margin-bottom:4px}
+.screens li.d{border-color:var(--accent);background:var(--accent-soft)}
+.screens li b{display:block;font-weight:600}
+.screens li span{color:var(--muted);font-size:13px}
+.pill{display:inline-block;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:var(--accent);color:var(--bg);vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--muted);font-weight:400}
+details[open] summary::after{content:"–"}
+details p,details pre{margin-top:0}
+footer{margin-top:72px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+.theme{position:fixed;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow)}
+.theme svg{width:17px;height:17px}
+@media (max-width:560px){header.hero{padding-top:56px}.card{padding:18px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<button class="theme" id="theme" aria-label="Switch light or dark">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">A skill for Claude Code</div>
+  <h1>Learn anything by <em>turning it in your hands.</em></h1>
+  <p class="lede">Learn3d turns any topic into a short, fact-checked course. You learn by
+  playing with interactive 3D models: you turn them, tap the parts, take them apart and put
+  them back together. Each lesson also has narration, real videos and quizzes, and the
+  course reviews you over time so it sticks.</p>
+  <nav class="toc">
+    <a href="#what">What you get</a><a href="#install">Install</a><a href="#use">Use it</a>
+    <a href="#lesson">Inside a lesson</a><a href="#trust">Fact-checking</a><a href="#cost">Cost</a>
+    <a href="#commands">Things to say</a><a href="#help">Troubleshooting</a>
+  </nav>
+</header>
+
+<section id="what">
+  <h2><span class="n">01</span>What you get</h2>
+  <p class="muted">Type one line in Claude Code. Claude does the research, design and testing,
+  then opens a finished lesson in your browser.</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></div>
+      <h3>Interactive 3D models</h3><p>Turn them, zoom in, tap any part to learn what it does, explode them apart, see through them, slide a value and watch what changes, and rebuild them.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <h3>Fact-checked</h3><p>Every claim is checked against trusted sources, and a second, independent pass re-checks it. That includes the shape of the 3D models.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></div>
+      <h3>Audio lesson</h3><p>A narrated version of every lesson, made on your own computer with a free offline voice.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></div>
+      <h3>Real videos</h3><p>2 to 4 hand-picked videos per lesson, each one checked to make sure it really exists.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+      <h3>It remembers you</h3><p>Your results feed the next lesson. Claude reviews what you've learned at spaced intervals and goes back over anything that didn't land.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+      <h3>Yours to keep</h3><p>Each course is a plain folder on your Desktop: lessons, notes, sources and progress. No account and no cloud.</p></div>
+  </div>
+  <p class="l-callout-ish" style="margin-top:1.5rem"><b>See one first:</b> open <code>sample-lesson/Open me.html</code> in this folder (double-click; stay online). It is a finished lesson Learn3d built about substations, with three narrated 3D walkthroughs.</p>
+</section>
+
+<section id="install">
+  <h2><span class="n">02</span>Install <span class="pill">~5 MIN</span></h2>
+  <ol class="steps">
+    <li><b>Have Claude Code on a paid plan</b>
+      <p>Use the Claude desktop app (its <em>Code</em> tab) or the <code>claude</code> command in Terminal, signed in to Claude <b>Pro</b> or <b>Max</b>. Get it at <a href="https://claude.com/claude-code">claude.com/claude-code</a>.</p></li>
+    <li><b>Have Google Chrome</b>
+      <p>Claude opens each lesson in a hidden Chrome window to test it before you see it. Chromium, Edge or Brave also work.</p></li>
+    <li><b>Run the setup</b>
+      <p>Open <b>Terminal</b>, type <code>cd </code> (with a space), drag the <b>learn3d</b> folder onto the window, press Return, then run:</p>
+      <pre><code>bash setup.sh</code></pre>
+      <p>It installs the skills, downloads anything missing (Node.js, ffmpeg and the free voice, about 400 MB, stored in <code>~/.learn3d</code>), then <b>builds a test 3D lesson and checks it in Chrome</b>. You'll see <b>“Everything is ready.”</b> If anything failed, it shows what to fix. You can safely run it again.</p></li>
+    <li><b>Restart Claude Code and start learning</b>
+      <pre><code>/learn3d how volcanoes work</code></pre></li>
+  </ol>
+  <div class="callout"><b>No admin password, no Homebrew</b><p>Everything setup downloads goes in your home folder and is only used by Learn3d. The skills go in <code>~/.claude/skills/learn3d</code> and <code>~/.claude/skills/learned</code>. /learned is the course engine /learn3d is built on, and you can use it on its own for lessons without 3D.</p></div>
+</section>
+
+<section id="use">
+  <h2><span class="n">03</span>How a course goes</h2>
+  <ol class="steps">
+    <li><b>You name a topic</b><p><code>/learn3d how a jet engine works</code>. You can also just say "teach me how a jet engine works in 3D".</p></li>
+    <li><b>Four quick questions, in three languages</b><p>What the course is for, what you already know, how big it should be and where to keep it. Each question is shown in English, Spanish and French, so answer in whichever you read. Your answers shape every example.</p></li>
+    <li><b>Claude researches and plans</b><p>It reads trusted sources, maps the topic into lessons, and gives the course its own name, logo and colours. The plan is saved as <i>Guide – Table of Contents</i>.</p></li>
+    <li><b>Lesson 01 opens in your browser</b><p>Before you see it, the lesson has been built, fact-checked twice, narrated and tested in Chrome on desktop, in dark mode and at phone size.</p></li>
+    <li><b>You take it, then paste your results</b><p>On the last screen, tap <b>Copy results</b> and paste them into Claude Code. Claude gives feedback on your answers, notes anything that didn't land, and builds the next lesson around it.</p></li>
+    <li><b>Come back any time</b><p>Type <code>/learn3d</code> to pick up where you left off. Each session starts with a few minutes of review on what you learned before.</p></li>
+  </ol>
+  <div class="callout warm"><b>One lesson per session</b><p>Lessons are built one at a time, in order, because each one uses your results from the last. That's on purpose: it's how the course adapts to you.</p></div>
+</section>
+
+<section id="lesson">
+  <h2><span class="n">04</span>Inside a lesson</h2>
+  <p class="muted">About 15 minutes, in 11 short screens. The highlighted ones are the 3D screens.</p>
+  <ol class="screens">
+    <li><b>Start</b><span>What you'll be able to do, plus the audio</span></li>
+    <li><b>Guess first</b><span>A quick pretest. Guessing first helps it stick</span></li>
+    <li><b>The one idea</b><span>The whole lesson in one sentence</span></li>
+    <li class="d"><b>Explore it</b><span>Turn the model, tap every part</span></li>
+    <li class="d"><b>Every angle</b><span>A guided tour, camera and all</span></li>
+    <li class="d"><b>Change it</b><span>Predict, then move the slider</span></li>
+    <li class="d"><b>Build it</b><span>Take it apart and put it back</span></li>
+    <li><b>Explain it</b><span>Say it in your own words</span></li>
+    <li><b>Check</b><span>Recall it from memory, then a quiz</span></li>
+    <li><b>Go further</b><span>Checked videos and the best source</span></li>
+    <li><b>Finish</b><span>Your score and <i>Copy results</i></span></li>
+  </ol>
+  <h3>Working the 3D</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Do this</th><th>To</th></tr>
+    <tr><td>Drag</td><td>Turn the model. Two-finger drag or right-drag moves it around</td></tr>
+    <tr><td>Scroll or pinch</td><td>Zoom</td></tr>
+    <tr><td>Hover / tap a part</td><td>Highlight it and open its card: name, what it does, and a <b>Focus</b> button</td></tr>
+    <tr><td>Double-tap a part</td><td>Fly the camera to it</td></tr>
+    <tr><td>Explode slider</td><td>Pull the parts apart to see how it's put together</td></tr>
+    <tr><td>X-ray / Slice</td><td>See inside</td></tr>
+    <tr><td>View buttons</td><td>Jump to a saved angle (top, side, inside…)</td></tr>
+    <tr><td>Drag a piece</td><td>In <i>Build it</i>, drop each piece where it belongs</td></tr>
+  </table></div>
+  <p class="muted">Your progress saves as you go. Close the tab and come back later, and you'll be where you left off.</p>
+</section>
+
+<section id="trust">
+  <h2><span class="n">05</span>Why you can trust it</h2>
+  <p>Before writing anything, Claude researches the topic from trusted sources: official documentation, textbooks, standards bodies and peer-reviewed work. Then, for every lesson:</p>
+  <ol class="steps">
+    <li><b>Every claim goes in a ledger</b><p>Each fact in the text, the part descriptions, the narration and the 3D geometry is listed with its source. If a tilt or a proportion is wrong, it counts as an error.</p></li>
+    <li><b>An independent second pass checks it</b><p>A separate Claude agent that didn't write the lesson opens every cited source and checks each claim against it, marking it verified, corrected or cut. The lesson can't ship until this pass signs off.</p></li>
+    <li><b>Everything is tested in a real browser</b><p>Every 3D view is mounted and checked to make sure it draws, every part has a description, sliders work, and every build challenge can be completed. Claude looks at screenshots before handing it over.</p></li>
+  </ol>
+  <p class="muted">The ledger stays in your course folder under <code>tools/factcheck/</code>, so you can see where every fact came from.</p>
+</section>
+
+<section id="cost">
+  <h2><span class="n">06</span>What it costs</h2>
+  <p><b>Nothing beyond your Claude subscription.</b> The 3D library (Three.js) is free and open source, the models are built in code, the voice runs on your computer, and the video checks use YouTube's free public lookup. Nothing is billed per lesson.</p>
+  <div class="callout warm"><b>Usage limits</b><p>Building a lesson is a big job for Claude: research, a second fact-checking pass, building, and testing. On <b>Pro</b> you may hit your usage limit partway through a lesson and have to wait for it to reset; <b>Max</b> has much more room. To use less, say <i>"quick lesson"</i>: you get 2 3D views instead of 4 and no audio, and it's still fact-checked.</p></div>
+</section>
+
+<section id="commands">
+  <h2><span class="n">07</span>Things you can say</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Say</th><th>What happens</th></tr>
+    <tr><td><code>/learn3d &lt;topic&gt;</code></td><td>Starts a new course, or resumes it if you already have one on that topic</td></tr>
+    <tr><td><code>/learn3d</code></td><td>Resumes your most recent course: review, then the next lesson</td></tr>
+    <tr><td>"next lesson"</td><td>Builds the next lesson</td></tr>
+    <tr><td>"quick lesson"</td><td>A lighter lesson that uses less of your plan</td></tr>
+    <tr><td>(paste your results)</td><td>Feedback on your answers; they shape the next lesson</td></tr>
+    <tr><td>"open my lesson"</td><td>Reopens the current lesson in your browser</td></tr>
+    <tr><td>"what's my progress?"</td><td>Lessons done, what's next, open gaps, reviews due</td></tr>
+    <tr><td>"make it a one-file copy"</td><td>A single HTML file of the lesson you can send to someone</td></tr>
+    <tr><td><code>/learned &lt;topic&gt;</code></td><td>The same course engine without 3D (diagrams, animations, simulations)</td></tr>
+  </table></div>
+  <h3>Your course folder</h3>
+<pre><code>~/Desktop/Learn3D Courses/&lt;Course Name&gt;/
+  START HERE.md                 where you are, what's next
+  MISSION.md                    why you're learning this
+  Guide - Table of Contents.md  the map of the course
+  RESOURCES.md                  every source and video
+  Lessons/                      lesson notes + the lesson pages
+  tools/factcheck/              the fact-check ledgers</code></pre>
+  <p class="muted">The folder is the skill's own Obsidian vault: open it in Obsidian (<i>Open folder as vault</i>) for linked notes and a concept graph, or read the plain Markdown files in any editor. Lessons open from a small server that runs only on your computer, at an address like <code>http://127.0.0.1:87xx</code>. Claude starts it for you.</p>
+</section>
+
+<section id="help">
+  <h2><span class="n">08</span>Troubleshooting</h2>
+  <details><summary>/learn3d doesn't show up in Claude Code</summary>
+    <p>Restart Claude Code after setup; skills load at startup. Check the files are there:</p><pre><code>ls ~/.claude/skills/learn3d/SKILL.md</code></pre></details>
+  <details><summary>Setup says something needs attention (✗)</summary>
+    <p>Each ✗ line says what's missing and how to get it. Fix it and run <code>bash setup.sh</code> again. It skips whatever is already done. The skills are installed even if some ✗ remain.</p></details>
+  <details><summary>The 3D area is blank or grey</summary>
+    <p>Lessons load Three.js from the internet, so check you're online, then reload with <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>. A very old browser without WebGL won't draw 3D. Use a current Chrome, Safari, Edge or Firefox.</p></details>
+  <details><summary>No audio on a lesson</summary>
+    <p>Audio is made in the background after the lesson opens. The player says "still being made" until it's done. If the voice was skipped at setup, run <code>bash setup.sh</code> again to add it.</p></details>
+  <details><summary>Claude stopped mid-lesson ("usage limit")</summary>
+    <p>Your plan's usage limit was reached. Wait for it to reset, then type <code>/learn3d</code>. Claude picks up where it stopped, because everything is saved in the course folder.</p></details>
+  <details><summary>Uninstall</summary>
+    <pre><code>rm -rf ~/.claude/skills/learn3d ~/.claude/skills/learned ~/.learn3d ~/.claude/learned</code></pre>
+    <p>Your courses in <code>~/Desktop/Learn3D Courses</code> are left alone.</p></details>
+</section>
+
+<footer>Learn3d, a Claude Code skill. Built on Three.js (MIT), Kokoro TTS (Apache 2.0) and the /learned course engine. Free to use and share.</footer>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('theme'),r=document.documentElement;
+  try{var s=localStorage.getItem('l3d-guide-theme');if(s)r.setAttribute('data-theme',s);}catch(e){}
+  b.addEventListener('click',function(){
+    var dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    var n=dark?'light':'dark';r.setAttribute('data-theme',n);
+    try{localStorage.setItem('l3d-guide-theme',n);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

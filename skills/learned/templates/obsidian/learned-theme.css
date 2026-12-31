@@ -1,0 +1,40 @@
+/* learned-theme.css — Obsidian snippet that carries the course brand into the vault.
+   Filled by the brand step with the same values as Lessons/attachments/assets/theme.css.
+   New-vault mode switches it on in .obsidian/appearance.json. */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&display=swap");
+
+body {
+  --font-text-theme: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-interface-theme: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-monospace-theme: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --h1-font: "Space Grotesk", ui-sans-serif, sans-serif;
+  --h2-font: "Space Grotesk", ui-sans-serif, sans-serif;
+  --h3-font: "Space Grotesk", ui-sans-serif, sans-serif;
+  --h1-weight: 700; --h2-weight: 700; --h3-weight: 600;
+}
+
+.theme-light {
+  --background-primary: #f6f6fa;
+  --background-secondary: #ecedf5;
+  --text-normal: #15172b;
+  --text-muted: #474b66;
+  --interactive-accent: #3d3fd4;
+  --interactive-accent-hover: #2f31b8;
+  --text-accent: #3d3fd4;
+  --text-on-accent: #ffffff;
+  --h1-color: #15172b; --h2-color: #3d3fd4; --h3-color: #15172b;
+  --link-color: #3d3fd4; --link-external-color: #3d3fd4;
+}
+
+.theme-dark {
+  --background-primary: #0f1020;
+  --background-secondary: #181a2e;
+  --text-normal: #eef0fb;
+  --text-muted: #b7bbd6;
+  --interactive-accent: #8b8dff;
+  --interactive-accent-hover: #a3a5ff;
+  --text-accent: #8b8dff;
+  --text-on-accent: #0f1020;
+  --h1-color: #eef0fb; --h2-color: #8b8dff; --h3-color: #eef0fb;
+  --link-color: #8b8dff; --link-external-color: #8b8dff;
+}

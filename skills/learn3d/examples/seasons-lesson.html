@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" data-accent="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 01 · Why Summer Isn&#x27;t About Distance</title>
+<meta name="learned-course" content="tilted-light">
+<meta name="learned-course-title" content="Tilted Light">
+<meta name="learned-lesson" content="0001">
+<meta name="learned-port" content="8710">
+<meta name="learn3d" content="2.2.0">
+<meta name="learn3d-style-note" content="Explore, tour and build follow one Earth round one orbit, so they share Clay; the measuring view switches to Blueprint.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/learned.css">
+<link rel="stylesheet" href="assets/learn3d.css">
+<script src="assets/learned.js"></script>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/learn3d.js"></script>
+</head>
+<body>
+<main class="l-lesson">
+  <noscript><p class="l-callout is-warn l-noscript">This lesson needs JavaScript: it draws the 3D models, runs the questions, hides the answers until you try, and saves your progress. Turn JavaScript on and reload.</p></noscript>
+
+  <!-- 1 · START -->
+  <section class="l-screen" data-title="Start">
+    <header class="l-hero">
+      <svg class="l-hero-logo" aria-hidden="true" data-learned-logo xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="5"/><path d="M20 38 L30 26 L38 34 L46 22" stroke="var(--brand-2, #ff7a45)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="l-eyebrow">Lesson 01 · Module 1</p>
+      <h1>Why Summer Isn&#x27;t About Distance</h1>
+      <p class="l-subtitle">Turn the Earth in your hands and see what really makes summer and winter.</p>
+      <div class="l-meta-row"><span class="l-chip-meta">~15 min</span><span class="l-chip-meta">4 3D models</span><span class="l-chip-meta">7 questions</span></div>
+    </header>
+    <div class="l-callout is-mission"><span class="l-callout-title">Why this matters to you</span>
+      <p>You want to understand the sky. Seasons are the biggest pattern in it you live through every year, and the usual explanation, "we're closer to the Sun in summer", is wrong.</p></div>
+    <h2 class="l-subhead">By the end you can</h2>
+    <ul class="l-outcomes"><li>Explain why the half of Earth tilted toward the Sun has summer</li><li>Show, on a model, where Earth is at each solstice and equinox</li></ul>
+    <div class="l-audio" data-src="media/0001-why-summer-isn-t-about-distance.m4a" data-key="0001-why-summer-isn-t-about-distance" data-title="Prefer to listen? The whole lesson as audio"></div>
+  </section>
+
+  <!-- 2 · GUESS FIRST -->
+  <section class="l-screen" data-title="Guess first">
+    <div class="l-pretest">
+      <h2>Guess first</h2>
+      <div class="l-mcq" data-id="pre1">
+        <p class="l-q">Why is it warmer in summer than in winter?</p>
+        <button class="l-opt" data-correct>Your half of Earth leans toward the Sun</button>
+        <button class="l-opt">Earth is closer to the Sun in summer</button>
+        <button class="l-opt">The Sun gives off more energy in summer</button>
+        <div class="l-why"><p>It's the lean. Your half gets more direct light and longer days. Distance can't be the reason: Earth is closest to the Sun in early January, in the middle of the northern winter.</p></div>
+      </div>
+      <div class="l-mcq" data-id="pre2">
+        <p class="l-q">When is Earth closest to the Sun?</p>
+        <button class="l-opt" data-correct>Early January</button>
+        <button class="l-opt">Early July</button>
+        <button class="l-opt">Late March</button>
+        <div class="l-why"><p>Early January, at about 147 million km. In early July it is about 152 million km away. That gap is only about 3%, far too small to make seasons.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · THE ONE IDEA -->
+  <section class="l-screen" data-title="The one idea">
+    <h2 class="l-eyebrow">The one idea</h2>
+    <p class="l-big-idea">Seasons come from the <em>tilt</em>, not the distance: the half of Earth leaning toward the Sun gets more direct light and longer days.</p>
+    <p>Earth's axis is tilted about 23.4°, and it keeps pointing the same way all year. So as Earth goes around the Sun, first the northern half leans toward the light, then the southern half. That's why December is summer in Sydney and winter in Toronto, on the same planet, at the same distance from the Sun.</p>
+  </section>
+
+  <!-- 4 · EXPLORE -->
+  <section class="l-screen" data-title="Explore it">
+    <h2>A year in your hands</h2>
+    <p>Press play to watch a year go by. Tap anything to find out what it is. Keep an eye on which way the axis points.</p>
+    <div class="l-3d" data-l3d="explore" data-height="400" aria-label="The Sun, Earth and its tilted axis, with Earth moving around its orbit">
+      <dl class="l3d-key">
+        <dt data-part="sun">The Sun</dt><dd>Our star. Its light reaching Earth barely changes over the year: in January, when Earth is closest, it is only about 7% stronger than in July.</dd>
+        <dt data-part="earth">Earth</dt><dd>Spins once a day and goes around the Sun once a year.</dd>
+        <dt data-part="axis">The axis</dt><dd>The imaginary line Earth spins around. It is tilted about 23.4° and keeps pointing toward Polaris, the North Star, all year.</dd>
+        <dt data-part="equator">The equator</dt><dd>The line halfway between the poles. Around the March and September equinoxes, the noon Sun is straight overhead here.</dd>
+        <dt data-part="orbit">The orbit</dt><dd>Earth's path around the Sun, almost a circle: about 147 million km away in early January and about 152 million km in early July.</dd>
+        <dt data-part="you">You, at 40°N</dt><dd>A place about as far north as Madrid or Philadelphia. Watch which way it faces the Sun as the year goes by.</dd>
+      </dl>
+    </div>
+    <p class="l-small">Not to scale. The real Sun is about 109 times wider than Earth, and Earth is about 11,700 Earth-widths away from it.</p>
+  </section>
+
+  <!-- 5 · EVERY ANGLE -->
+  <section class="l-screen" data-title="Every angle">
+    <h2>Look from the side, from the Sun, from above</h2>
+    <div class="l-3d" data-l3d="tour" data-height="380" aria-label="A guided tour: Earth in June and December, seen from the side, from the Sun and from above">
+      <ol class="l3d-steps">
+        <li data-view="reset">Earth goes around the Sun once a year. Its axis is tilted 23.4° from straight up. Here it is in June.</li>
+        <li data-view="side">June, seen from the side: the north end of the axis leans <strong>toward</strong> the Sun. The northern half faces the light more directly.</li>
+        <li data-view="fromSunJune">Now stand on the Sun and look back. In June you see much more of the northern half, and the North Pole stays in sunlight all day.</li>
+        <li data-view="fromSunDec">Six months later Earth is on the far side. The axis still points the same way, so now the <strong>southern</strong> half leans into the light: summer in Sydney, winter in Toronto.</li>
+        <li data-view="top">From above: the axis points at the same spot in the sky all year. Only Earth's place on its orbit changes, and with it, which half leans toward the Sun.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6 · CHANGE IT -->
+  <section class="l-screen" data-title="Change it">
+    <h2>Low Sun, thin light</h2>
+    <div class="l-mcq" data-id="p1">
+      <p class="l-q">Predict: the same beam of sunlight hits the ground with the Sun low in the sky. What happens?</p>
+      <button class="l-opt" data-correct>It spreads over more ground, so each patch gets less</button>
+      <button class="l-opt">It covers the same ground but travels farther, so it fades</button>
+      <button class="l-opt">It covers less ground, so each patch gets more</button>
+      <div class="l-why"><p>A low Sun spreads the same light over a bigger patch, so each square metre gets less. Now drag the slider and count the squares.</p></div>
+    </div>
+    <div class="l-3d" data-l3d="change" data-height="340" aria-label="A beam of sunlight hitting a grid of one-metre squares at an angle you choose"></div>
+    <p class="l-small">This shows the geometry only. A low Sun's light also passes through more air, which weakens it a little more.</p>
+  </section>
+
+  <!-- 7 · BUILD IT -->
+  <section class="l-screen" data-title="Build it">
+    <h2>Put the year back together</h2>
+    <p>The arrows show which way Earth travels. Tap <strong>Take it apart</strong>, then drag each Earth to its place on the orbit.</p>
+    <div class="l-3d" data-l3d="build" data-height="400" aria-label="Four Earths to place on the orbit: the two solstices and the two equinoxes">
+      <dl class="l3d-key">
+        <dt data-part="jun">June solstice</dt><dd>The north end of the axis leans toward the Sun: the longest day north of the equator, around 20–21 June.</dd>
+        <dt data-part="sep">September equinox</dt><dd>Neither end leans toward the Sun. Day and night are close to 12 hours across almost all of Earth, around 22–23 September.</dd>
+        <dt data-part="dec">December solstice</dt><dd>The south end leans toward the Sun: summer in the Southern Hemisphere, the shortest day in the north, around 21–22 December.</dd>
+        <dt data-part="mar">March equinox</dt><dd>Neither end leans toward the Sun again, around 20 March. Spring starts in the north, autumn in the south.</dd>
+        <dt data-part="sun">The Sun</dt><dd>Fixed in the middle. Earth's distance from it hardly changes; the lean does the work.</dd>
+      </dl>
+      <div class="l3d-build" data-id="b1">
+        <p class="l-q">Drag each Earth to where it is on that date.</p>
+        <div class="l-why"><p>At the June solstice the north end leans toward the Sun; at the December solstice it leans away. The equinoxes sit halfway between, where neither end leans toward the Sun. Following the arrows from June, you reach September next.</p></div>
+      </div>
+      <div class="l3d-find" data-id="f1" data-answer="dec">
+        <p class="l-q">Tap the Earth where it is summer in Australia.</p>
+        <div class="l-why"><p>Australia is in the Southern Hemisphere. It has summer when the south end of the axis leans toward the Sun: the December solstice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · EXPLAIN IT -->
+  <section class="l-screen" data-title="Explain it">
+    <h2>Explain it</h2>
+    <div class="l-explain" data-id="ex1">
+      <p class="l-q">In your own words: why is it summer in Australia while it's winter in Canada, when both are the same distance from the Sun?</p>
+      <div class="l-model"><p>Earth's axis is tilted and keeps pointing the same way all year. In December the southern half leans toward the Sun, so Australia gets high, direct sunlight and long days, while Canada gets low, spread-out light and short days. Six months later it's the other way round.</p></div>
+      <ul class="l-keypoints"><li>The axis is tilted and keeps pointing the same way</li><li>The half leaning toward the Sun gets more direct light</li><li>That half also gets longer days</li><li>Distance plays no part</li></ul>
+    </div>
+  </section>
+
+  <!-- 9 · CHECK -->
+  <section class="l-screen" data-title="Check">
+    <h2>Check yourself</h2>
+    <div class="l-recall" data-id="r1">
+      <p class="l-q">Name the two ways the half of Earth leaning toward the Sun gets more of its energy.</p>
+      <div class="l-answer"><p>The sunlight hits it more directly, so each square metre gets more, and its days are longer, so it gets light for more hours.</p></div>
+    </div>
+    <div class="l-mcq" data-id="q1">
+      <p class="l-q">It's December. Which is true?</p>
+      <button class="l-opt" data-correct>The south end of Earth's axis leans toward the Sun</button>
+      <button class="l-opt">Earth's axis has flipped to point the other way</button>
+      <button class="l-opt">Australia is nearer the Sun than Canada is</button>
+      <div class="l-why"><p>The axis never flips. It keeps pointing the same way, so in December, with Earth on the other side of its orbit, the south end is the one leaning toward the Sun. The difference in distance between Australia and Canada is tiny compared with the 150 million km to the Sun.</p></div>
+    </div>
+    <div class="l-mcq" data-id="q2">
+      <p class="l-q">If Earth's axis weren't tilted at all, what would happen to the seasons?</p>
+      <button class="l-opt" data-correct>They would almost vanish everywhere</button>
+      <button class="l-opt">They would get much stronger everywhere</button>
+      <button class="l-opt">Summer would last all year everywhere</button>
+      <div class="l-why"><p>With no tilt, neither half ever leans toward the Sun. Each place would get about the same sunlight and day length all year, and only the small change in distance would remain.</p></div>
+    </div>
+  </section>
+
+  <!-- 10 · GO FURTHER -->
+  <section class="l-screen" data-title="Go further">
+    <h2>Go further</h2>
+    <div class="l-links">
+      <a class="l-link" data-kind="video" data-pick href="https://www.youtube.com/watch?v=DD_8Jm5pTLk">
+        <span class="l-link-title">Reasons for the seasons - Rebecca Kaplan</span>
+        <span class="l-link-meta">TED-Ed · 5:21</span>
+        <span class="l-link-why">The same two causes, direct light and day length, animated from orbit down to the ground.</span>
+      </a>
+      <a class="l-link" data-kind="video" href="https://www.youtube.com/watch?v=WgHmqv_-UbQ">
+        <span class="l-link-title">Why Do We Have Different Seasons? | California Academy of Sciences</span>
+        <span class="l-link-meta">California Academy of Sciences · 3:17</span>
+        <span class="l-link-why">A short, clear take on the tilt, with the distance myth tackled head-on.</span>
+      </a>
+    </div>
+    <a class="l-source" href="https://spaceplace.nasa.gov/seasons/">
+      <span class="l-callout-title">Primary source</span>
+      <span class="l-source-title">NASA Space Place: What Causes the Seasons?</span>
+      <p class="l-small">NASA's own explanation of the tilt, written for anyone, with diagrams of both solstices.</p>
+    </a>
+  </section>
+
+  <!-- 11 · FINISH -->
+  <section class="l-screen" data-title="Finish">
+    <h2>How did it go?</h2>
+    <div class="l-finish"></div>
+    <div class="l-callout is-tip"><span class="l-callout-title">Ask your teacher</span>
+      <p>Anything unclear? Ask Claude in your course session. Questions are how gaps get found.</p></div>
+  </section>
+
+</main>
+<script type="module">
+/* Not to scale (said on the Explore screen). Sun at the origin, orbit radius R, north = +y,
+   the axis leans toward +x, so the June solstice is at x = -R and December at x = +R. */
+const { THREE } = L3D;
+const R = 6, TILT = THREE.MathUtils.degToRad(23.4);
+const POS = { jun: [-R, 0, 0], sep: [0, 0, R], dec: [R, 0, 0], mar: [0, 0, -R] };   // counter-clockwise seen from the north
+
+function earthTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#2d6cb3'; g.fillRect(0, 0, 512, 256);
+  let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const blobs = [[95, 85, 60], [150, 165, 45], [265, 95, 55], [285, 170, 40], [380, 90, 70], [430, 175, 35]];
+  blobs.forEach(([x, y, r]) => { for (let i = 0; i < 26; i++) { g.fillStyle = rnd() > 0.35 ? '#4f9a58' : '#b8a165'; g.beginPath(); g.arc(x + (rnd() - 0.5) * r * 1.6, y + (rnd() - 0.5) * r, r * (0.2 + rnd() * 0.35), 0, 7); g.fill(); } });
+  g.fillStyle = '#f2f5f8'; g.fillRect(0, 0, 512, 18); g.fillRect(0, 238, 512, 18);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const TEX = earthTexture();
+
+function makeEarth(k, r, o = {}) {
+  const holder = new THREE.Group(), tilt = new THREE.Group();
+  tilt.rotation.z = -TILT;                                    // lean the axis toward +x
+  holder.add(tilt);
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 24), new THREE.MeshStandardMaterial({ map: TEX, roughness: 0.8 }));
+  tilt.add(sphere);
+  const axis = new THREE.Group();
+  axis.add(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.035, r * 0.035, r * 3.1, 10), k.mat('--ink')));
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(r * 0.1, r * 0.25, 14), k.mat('--ink')); tip.position.y = r * 1.6; axis.add(tip);
+  tilt.add(axis);
+  const equator = new THREE.Mesh(new THREE.TorusGeometry(r * 1.01, r * 0.025, 6, 80), k.mat('--brand-2'));
+  equator.rotation.x = Math.PI / 2; tilt.add(equator);
+  const lat = THREE.MathUtils.degToRad(40);
+  const you = new THREE.Mesh(new THREE.SphereGeometry(r * 0.09, 14, 10), k.mat('--accent', { emissive: 0x000000 }));
+  you.position.set(Math.cos(lat) * r, Math.sin(lat) * r, 0);
+  sphere.add(you);
+  if (o.polaris) tilt.add(k.label([0, r * 1.95, 0], 'to Polaris ↑', { kind: 'note' }));
+  return { holder, tilt, sphere, axis, equator, you };
+}
+
+function makeSpace(k, o = {}) {
+  k.scene.environment = null;                                 // space: lit by the Sun only
+  k.lights.key.intensity = 0; k.lights.rim.intensity = 0; k.lights.hemi.intensity = 0.25;
+  const sunLight = new THREE.PointLight(0xffffff, 3.2, 0, 0); k.scene.add(sunLight);
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(1.1, 40, 20), k.glow('#ffc94a', 2.4));   // a physical colour, not a theme colour: the Sun is yellow
+  const glowC = document.createElement('canvas'); glowC.width = glowC.height = 128;
+  const gg = glowC.getContext('2d'), grad = gg.createRadialGradient(64, 64, 8, 64, 64, 64);
+  grad.addColorStop(0, 'rgba(255,205,90,0.9)'); grad.addColorStop(1, 'rgba(255,170,40,0)');
+  gg.fillStyle = grad; gg.fillRect(0, 0, 128, 128);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowC), depthWrite: false, transparent: true }));
+  glow.scale.set(4.2, 4.2, 1); sun.add(glow);
+  if (o.sunPart !== false) k.part('sun', sun, { labelAt: [0, 1.6, 0] }); else k.root.add(sun);
+  const pts = []; for (let i = 0; i <= 128; i++) { const a = (i / 128) * Math.PI * 2; pts.push([Math.cos(a) * R, 0, Math.sin(a) * R]); }
+  const orbit = k.line(pts, { color: '--ink-faint', dashed: true, dash: 0.25, gap: 0.18 });
+  if (o.orbitPart) k.part('orbit', orbit, { labelAt: [R * 0.72, 0, R * 0.72] }); else k.root.add(orbit);
+  if (o.arrows) [0.6, 2.2, 3.8, 5.4].forEach((a) => {           // direction of travel: counter-clockwise from the north
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.42, 14), k.mat('--ink-faint'));
+    cone.position.set(Math.cos(a) * R, 0, Math.sin(a) * R);
+    const tangent = new THREE.Vector3(-Math.sin(a), 0, Math.cos(a));
+    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent.multiplyScalar(-1));
+    k.root.add(cone);
+  });
+  return { sun, orbit };
+}
+const onOrbit = (a) => [Math.cos(a) * R, 0, Math.sin(a) * R];
+const ANGLE = { jun: Math.PI, sep: Math.PI / 2, dec: 0, mar: -Math.PI / 2 };   // matches POS; travel goes jun → sep → dec → mar
+
+/* 4 · Explore: a year goes by */
+L3D.view('explore', (k) => {
+  makeSpace(k, { orbitPart: true });
+  const e = makeEarth(k, 0.75, { polaris: true });
+  k.part('earth', e.holder, { labelAt: [0, -1.35, 0] });
+  k.part('axis', e.axis, { label: false });
+  k.part('equator', e.equator, { label: false });
+  k.part('you', e.you, { label: false });
+  let a = ANGLE.jun; e.holder.position.set(...onOrbit(a));
+  k.tick((dt) => { a -= dt * 0.35; e.holder.position.set(...onOrbit(a)); e.sphere.rotation.y += dt * 2.2; });
+  k.views({ top: { pos: [0, 15, 3], target: [0, 0, 0], label: 'From above' }, edge: { pos: [0, 1.2, 15], target: [0, 0, 0], label: 'Edge on' } });
+}, { camera: { pos: [0, 7.5, 13.5], target: [0, -0.5, 0] }, play: false, space: true, style: 'clay' });
+
+/* 5 · Every angle: guided tour */
+L3D.view('tour', (k) => {
+  makeSpace(k, { sunPart: false });
+  const e = makeEarth(k, 1.0, { polaris: true });
+  k.root.add(e.holder);
+  let a = ANGLE.jun; e.holder.position.set(...onOrbit(a));
+  const ghosts = new THREE.Group(); ghosts.visible = false; k.root.add(ghosts);
+  Object.entries(ANGLE).forEach(([n, ang]) => {
+    if (n === 'dec') return;
+    const g = makeEarth(k, 0.55, {});
+    g.holder.position.set(...onOrbit(ang));
+    g.holder.traverse((o) => { if (o.material) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.45; } });
+    g.holder.add(k.label([0, 1.0, 0], { jun: 'June', sep: 'September', mar: 'March' }[n], { kind: 'note' }));
+    ghosts.add(g.holder);
+  });
+  e.holder.add(k.label([0, -1.7, 0], 'Earth', { kind: 'note' }));
+  const moveTo = (target) => {               // always travel forward in time (decreasing angle), even when stepping Back
+    const TAU = Math.PI * 2;
+    if (Math.abs((((a - target) % TAU) + TAU) % TAU) < 1e-6) return Promise.resolve();   // already there
+    while (target >= a) target -= TAU;
+    while (a - target > Math.PI * 2) target += Math.PI * 2;
+    const from = a; return k.animate((t, s) => { a = from + (target - from) * s; e.holder.position.set(...onOrbit(a)); }, 1.2); };
+  k.onStep('*', (_, n) => { moveTo(n >= 4 ? ANGLE.dec : ANGLE.jun); ghosts.visible = n === 5; });
+  k.tick((dt) => { e.sphere.rotation.y += dt * 1.5; });
+  k.views({
+    side: { pos: [-6, 0.6, 6.5], target: [-6, 0, 0], button: false },          // tour-only: Earth must be in June
+    fromSunJune: { pos: [-1.7, 0.3, 0], target: [-6, 0, 0], button: false },
+    fromSunDec: { pos: [1.7, 0.3, 0], target: [6, 0, 0], button: false },      // tour-only: Earth must be in December
+    top: { pos: [0, 16, 2.5], target: [0, 0, 0], label: 'From above' },
+  });
+}, { camera: { pos: [0, 6.5, 13], target: [0, -0.5, 0] }, space: true, style: 'clay' });
+
+/* 6 · Change it: one beam, any Sun height */
+L3D.view('change', (k) => {
+  const W = 1;                                                // the beam is 1 m wide: each grid square is 1 m²
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), k.mat('--surface', { roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; k.root.add(ground);
+  const grid = k.grid(8, 8); grid.scale.z = 6 / 8; grid.position.y = 0.003; k.root.add(grid);
+  const cut = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0xffc94a, transparent: true, opacity: 0.32, depthWrite: false, clippingPlanes: [cut], side: THREE.DoubleSide });
+  const beamGeo = new THREE.BoxGeometry(W, 9, W); beamGeo.translate(0, 4.5 - 3, 0);
+  const beam = new THREE.Mesh(beamGeo, beamMat); k.root.add(beam);
+  const spot = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffb020, transparent: true, opacity: 0.85 }));
+  spot.rotation.x = -Math.PI / 2; spot.position.y = 0.006; k.root.add(spot);
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(0.35, 24, 12), new THREE.MeshBasicMaterial({ color: 0xffc94a })); k.root.add(sun);
+  const read = k.status('');
+  const set = (deg) => {
+    const e = THREE.MathUtils.degToRad(deg), stretch = 1 / Math.sin(e);
+    spot.scale.set(stretch * W, W, 1);
+    sun.position.set(Math.cos(e) * -5.2, Math.sin(e) * 5.2, 0);
+    beam.rotation.z = Math.PI / 2 - e;                        // tip the column from straight up toward the Sun
+    read.set(`Lit area <b>${stretch.toFixed(2)} m²</b> · light per m² <b>${Math.round(Math.sin(e) * 100)}%</b> of overhead`);
+  };
+  const s = k.slider({ label: 'Sun height above the horizon', min: 10, max: 90, step: 1, value: 73, unit: '°', onInput: set });
+  k.button('June noon at 40°N (73°)', () => s.set(73));
+  k.button('December noon at 40°N (27°)', () => s.set(27));
+}, { camera: { pos: [1.5, 5.2, 7.2], target: [0, 0.8, 0] }, style: 'blueprint' });
+
+/* 7 · Build it: four Earths on the orbit */
+L3D.view('build', (k) => {
+  makeSpace(k, { arrows: true });
+  const names = { jun: 'June solstice', sep: 'September equinox', dec: 'December solstice', mar: 'March equinox' };
+  const starts = { dec: [-4.8, 0, 9.5], mar: [-1.6, 0, 9.5], jun: [1.6, 0, 9.5], sep: [4.8, 0, 9.5] };
+  Object.keys(POS).forEach((id) => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.03, 6, 48), k.mat('--ink-faint'));
+    ring.rotation.x = Math.PI / 2; ring.position.set(...POS[id]); k.root.add(ring);
+    const e = makeEarth(k, 0.6, {});
+    e.holder.position.set(...POS[id]);
+    k.part(id, e.holder, { name: names[id], labelAt: [0, 1.15, 0] });
+    k.slot(id, POS[id], { tol: 1.3, start: starts[id], plane: 'xz' });
+  });
+}, { camera: { pos: [0, 13, 13], target: [0, 0, 2] }, space: true, style: 'clay' });
+</script>
+</body>
+</html>

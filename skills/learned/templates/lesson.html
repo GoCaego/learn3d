@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-accent="{{ACCENT}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson {{NN}} · {{TITLE}}</title>
+<meta name="learned-course" content="{{COURSE_SLUG}}">
+<meta name="learned-course-title" content="{{COURSE_TITLE}}">
+<meta name="learned-lesson" content="{{LESSON}}">
+<meta name="learned-port" content="{{PORT}}">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/learned.css">
+<script src="assets/learned.js"></script>
+<!-- TOOLS: add only what this lesson uses (tools.md). Examples:
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" defer></script>
+-->
+</head>
+<body>
+<main class="l-lesson">
+  <noscript><p class="l-callout is-warn l-noscript">This lesson needs JavaScript: it runs the questions, hides the answers until you try, and saves your progress. Turn JavaScript on and reload.</p></noscript>
+
+  <!-- 1 · START: hero, mission tie, outcomes, audio -->
+  <section class="l-screen" data-title="Start">
+    <header class="l-hero">
+      <svg class="l-hero-logo" data-learned-logo aria-hidden="true"></svg><!-- filled from assets/logo.svg by L lesson / L check --fix -->
+      <p class="l-eyebrow">Lesson {{NN}} · Module {{MODULE}}</p>
+      <h1>{{TITLE}}</h1>
+      <p class="l-subtitle">FILL: one-line promise of what clicks by the end.</p>
+      <div class="l-meta-row"><span class="l-chip-meta">~12 min</span><span class="l-chip-meta">FILL: N questions</span></div>
+    </header>
+    <div class="l-callout is-mission"><span class="l-callout-title">Why this matters to you</span>
+      <p>FILL: tie to MISSION.md, in the learner's world.</p></div>
+    <h2 class="l-subhead">By the end you can</h2>
+    <ul class="l-outcomes"><li>FILL: observable outcome</li><li>FILL: observable outcome</li></ul>
+    <!-- AUDIO card: quick mode has no audio, and `L lesson NN --quick` writes the page without this card. -->
+    <div class="l-audio" data-src="media/{{LESSON}}-{{SLUG}}.m4a" data-key="{{LESSON}}-{{SLUG}}" data-title="Prefer to listen? The whole lesson as audio"></div>
+  </section>
+
+  <!-- 2 · GUESS FIRST: pretest, 2–4 MCQs on this lesson's ideas.
+       Mark the right option with data-correct. Order does not matter: learned.js shuffles. -->
+  <section class="l-screen" data-title="Guess first">
+    <div class="l-pretest">
+      <h2>Guess first</h2>
+      <div class="l-mcq" data-id="pre1" data-concept="FILL: the idea it tests">
+        <p class="l-q">FILL: question</p>
+        <button class="l-opt" data-correct>FILL: right answer</button>
+        <button class="l-opt">FILL: real misconception</button>
+        <button class="l-opt">FILL: real misconception</button>
+        <div class="l-why"><p>FILL: why, in one or two sentences.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · THE ONE IDEA (+ its picture). One idea per screen from here on. -->
+  <section class="l-screen" data-title="The one idea">
+    <h2 class="l-eyebrow">The one idea</h2>
+    <p class="l-big-idea">FILL: the idea in one sentence, with the key phrase in <em>em</em>.</p>
+    <p>FILL: ≤ 120 words unpacking it with an example from the learner's world.</p>
+  </section>
+
+  <!-- 4 · SEE IT: step-through scene (Learned.scene builder at the bottom) or a figure. -->
+  <section class="l-screen" data-title="See it">
+    <h2>FILL: screen heading</h2>
+    <div class="l-scene" data-id="scene1" aria-label="FILL: what the scene shows">
+      <svg class="l-stage" viewBox="0 0 320 180" role="img" aria-hidden="true"><!-- FILL: shapes with ids --></svg>
+      <ol class="l-steps">
+        <li>FILL: state 1 caption</li>
+        <li>FILL: state 2 caption</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5 · WORKED EXAMPLE → FADED PRACTICE: steps without data-id are shown;
+       steps WITH data-id are "your turn" (needs .l-q + .l-answer). -->
+  <section class="l-screen" data-title="Worked example">
+    <h2>FILL: worked example heading</h2>
+    <div class="l-worked">
+      <ol>
+        <li>FILL: step shown in full</li>
+        <li data-id="w1" data-concept="FILL: the idea it tests"><p class="l-q">FILL: your-turn step</p><div class="l-answer"><p>FILL: the step done</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6 · EXPLAIN IT: self-explanation with a model answer and key points. -->
+  <section class="l-screen" data-title="Explain it">
+    <h2>Explain it</h2>
+    <div class="l-explain" data-id="ex1" data-concept="FILL: the idea it tests">
+      <p class="l-q">FILL: "In your own words, why…"</p>
+      <div class="l-model"><p>FILL: expert explanation, 2–4 sentences.</p></div>
+      <ul class="l-keypoints"><li>FILL: key point</li><li>FILL: key point</li></ul>
+    </div>
+  </section>
+
+  <!-- 7 · CHECK: recall first, then MCQ; optional match/order; 1–2 interleaved
+       review items from earlier lessons inside .l-review[data-from="NNNN"]. -->
+  <section class="l-screen" data-title="Check">
+    <h2>Check yourself</h2>
+    <div class="l-recall" data-id="r1" data-concept="FILL: the idea it tests">
+      <p class="l-q">FILL: production prompt</p>
+      <div class="l-answer"><p>FILL: model answer</p></div>
+    </div>
+    <div class="l-mcq" data-id="q1" data-concept="FILL: the idea it tests">
+      <p class="l-q">FILL: question (different from the pretest, same idea)</p>
+      <button class="l-opt" data-correct>FILL</button>
+      <button class="l-opt">FILL</button>
+      <button class="l-opt">FILL</button>
+      <div class="l-why"><p>FILL</p></div>
+    </div>
+  </section>
+
+  <!-- 8 · GO FURTHER: 2–4 verified videos (one data-pick), tool cards, primary source. -->
+  <section class="l-screen" data-title="Go further">
+    <h2>Go further</h2>
+    <div class="l-links">
+      <a class="l-link" data-kind="video" data-pick href="https://www.youtube.com/watch?v=FILL">
+        <span class="l-link-title">FILL: exact title</span>
+        <span class="l-link-meta">FILL: channel · m:ss</span>
+        <span class="l-link-why">FILL: what it adds</span>
+      </a>
+    </div>
+    <a class="l-source" href="FILL">
+      <span class="l-callout-title">Primary source</span>
+      <span class="l-source-title">FILL: the single best source</span>
+      <p class="l-small">FILL: why this one.</p>
+    </a>
+  </section>
+
+  <!-- 9 · FINISH: summary + Finish + Copy results (all built by learned.js). -->
+  <section class="l-screen" data-title="Finish">
+    <h2>How did it go?</h2>
+    <div class="l-finish"></div>
+    <div class="l-callout is-tip"><span class="l-callout-title">Ask your teacher</span>
+      <p>Anything unclear? Ask Claude in your course session. Questions are how gaps get found.</p></div>
+  </section>
+
+</main>
+<script>
+/* Lesson-specific code only: scene builders, sims. Register before load. */
+/* Learned.scene('scene1', function (tl, el) { tl.addLabel('s1') ... .addLabel('s2'); }); */
+</script>
+</body>
+</html>

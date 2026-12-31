@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-accent="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 01 · Why Summer Isn&#x27;t About Distance</title>
+<meta name="learned-course" content="tilted-light">
+<meta name="learned-course-title" content="Tilted Light">
+<meta name="learned-lesson" content="0099">
+<meta name="learned-port" content="8710">
+<meta name="learn3d" content="1.0.0">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/learned.css">
+<link rel="stylesheet" href="assets/learn3d.css">
+<script src="assets/learned.js"></script>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/learn3d.js"></script>
+</head>
+<body><main class="l-lesson">
+<section class="l-screen" data-title="Kit">
+<h2>Kit fixture</h2>
+<div class="l-3d" data-l3d="machine" data-height="360" aria-label="test machine">
+  <dl class="l3d-key">
+    <dt data-part="base">Base</dt><dd>The base block.</dd>
+    <dt data-part="drum">Drum</dt><dd>The drum.</dd>
+    <dt data-part="cap">Cap</dt><dd>The cap.</dd>
+  </dl>
+  <ol class="l3d-steps">
+    <li data-view="reset">Whole.</li>
+    <li data-explode="1">Exploded.</li>
+    <li data-explode="0" data-cut="0.5">Sliced.</li>
+    <li data-cut="off" data-xray="on" data-focus="drum">X-ray on the drum.</li>
+    <li data-xray="off" data-focus="" data-view="top">Top.</li>
+  </ol>
+  <div class="l3d-find" data-id="kf1" data-answer="cap"><p class="l-q">Tap the cap.</p><div class="l-why"><p>It is on top.</p></div></div>
+</div>
+</section>
+<section class="l-screen" data-title="Done"><div class="l-finish"></div></section>
+</main>
+<script type="module">
+const { THREE } = L3D;
+L3D.view('machine', (k) => {
+  const base = new THREE.Mesh(new THREE.BoxGeometry(3, 0.6, 2), k.mat('--accent-3')); base.position.y = 0.3;
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.4, 32), k.mat('--accent-2')); drum.position.y = 1.3;
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.8, 0.8, 32), k.mat('--accent-5')); cap.position.y = 2.4;
+  k.part('base', base, { explode: [0, -1, 0] }); k.part('drum', drum); k.part('cap', cap, { explode: [0, 1.5, 0] });
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.3, 24, 12), k.mat('--brand')); ball.position.set(2.5, 0.3, 0); k.root.add(ball);
+  k.drag(ball, { plane: 'xz', snap: 0.5 });
+  k.root.add(k.axes(1.5)); k.root.add(k.grid(8, 8));
+  k.views({ top: { pos: [0, 9, 0.5], target: [0, 1, 0], label: 'Top' } });
+  k.slider({ label: 'Drum height', min: 0.5, max: 2, value: 1, unit: 'm', onInput: (v) => { drum.scale.y = v; } });
+  k.toggle({ label: 'Spin', onChange: (on) => { window.__spin = on; } });
+  k.tick((dt) => { if (window.__spin) drum.rotation.y += dt; });
+}, { explode: true, cut: 'x', xray: true, autoRotate: false });
+</script></body></html>

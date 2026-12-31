@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-accent="{{ACCENT}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reinforcement {{RR}} · {{TITLE}}</title>
+<meta name="learned-course" content="{{COURSE_SLUG}}">
+<meta name="learned-course-title" content="{{COURSE_TITLE}}">
+<meta name="learned-lesson" content="{{LESSON}}">
+<meta name="learned-port" content="{{PORT}}">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/learned.css">
+<script src="assets/learned.js"></script>
+</head>
+<body>
+<main class="l-lesson">
+  <noscript><p class="l-callout is-warn l-noscript">This lesson needs JavaScript: it runs the questions and saves your progress.</p></noscript>
+
+  <!-- A reinforcement (pedagogy.md#reinforcement): about five minutes per weak concept. One NEW example (not the one the lesson
+       used), two recall questions and one explain-it, every one tagged with the concept. Recommended, never required. -->
+  <section class="l-screen" data-title="Start">
+    <header class="l-hero">
+      <svg class="l-hero-logo" data-learned-logo aria-hidden="true"></svg>
+      <p class="l-eyebrow">Reinforcement {{RR}} · about {{MINUTES}} minutes</p>
+      <h1>{{TITLE}}</h1>
+      <p class="l-subtitle">FILL: one line on why this idea is worth another look (from the finish data), in the learner's world.</p>
+    </header>
+  </section>
+<!-- SCREENS -->
+  <section class="l-screen" data-title="Finish">
+    <h2>How did it go?</h2>
+    <div class="l-finish"></div>
+  </section>
+</main>
+</body>
+</html>

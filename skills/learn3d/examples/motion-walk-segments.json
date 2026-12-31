@@ -1,0 +1,12 @@
+{
+  "title": "Motion fixture walkthrough",
+  "artist": "Learn3D",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "out": "Lessons/attachments/media/motion-walk.m4a",
+  "segments": [
+    { "id": "w1", "chapter": "The whole harness", "text": "Here is the whole harness, all four parts at once.", "pause": 0.6 },
+    { "id": "w2", "chapter": "Who decides", "text": "The model in the middle is the only part that decides. Everything around it runs in your own code.", "pause": 0.6 },
+    { "id": "w3", "chapter": "The loop", "text": "Now look from above, and you can see the loop the request travels.", "pause": 0.4 }
+  ]
+}

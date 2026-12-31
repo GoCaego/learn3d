@@ -1,0 +1,19 @@
+{
+  "title": "Lesson 01 — Why Rockets Push",
+  "artist": "Escape Velocity",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "out": "Lessons/attachments/media/0001-why-rockets-push.m4a",
+  "segments": [
+    {"id": "01-open", "chapter": "Why this matters", "text": "Escape Velocity. Lesson one: why rockets push. Here is the puzzle. In empty space there is nothing to push against. No air, no ground. And yet a rocket fires its engine and speeds up. By the end of this lesson you will be able to explain exactly how, to anyone who asks.", "pause": 1.0},
+    {"id": "02-guess", "chapter": "Guess first", "text": "Before anything else, a guess. In empty space, what does a rocket push against? Make your guess out loud now. Wrong guesses are fine. They make the answer stick.", "pause": 6},
+    {"id": "03-idea", "chapter": "The one idea", "text": "Here is the whole lesson in one sentence. A rocket moves forwards by throwing mass backwards. It pushes on its own exhaust. Picture yourself on a wheeled office chair, holding a fire extinguisher. Fire it forwards, and you roll backwards. Nothing behind you is doing the pushing. You push the foam, and the foam pushes you. That is Newton's third law. Every push comes in an equal and opposite pair.", "pause": 1.0},
+    {"id": "04-momentum", "chapter": "Momentum", "text": "Physics has a word for what the gas carries away. Momentum. It is mass times speed, and its direction matters. Before the engine fires, the rocket and its fuel are still, so the total momentum is zero. When the engine throws gas backwards, the gas carries momentum backwards. The total has to stay zero, so the rocket gains exactly the same amount going forwards.", "pause": 1.0},
+    {"id": "05-worked", "chapter": "A worked example", "text": "Let's put numbers on it. A space probe has a mass of one thousand kilograms, fuel included. Its engine throws ten kilograms of gas backwards, at two thousand metres per second. The gas carries twenty thousand units of momentum backwards. The probe, now nine hundred and ninety kilograms, must carry twenty thousand forwards. Twenty thousand divided by nine hundred and ninety is about twenty metres per second.", "pause": 1.0},
+    {"id": "06-air", "chapter": "Air gets in the way", "text": "So does a rocket need air? No. In fact NASA points out that rockets work better in space than in air, because air gets in the way of the exhaust as it leaves the nozzle.", "pause": 1.0},
+    {"id": "07-equation", "chapter": "The rocket equation", "text": "Add up thousands of tiny bursts like that one, and you get the rocket equation. It says only two things decide how much speed a rocket gets from its fuel. How fast the exhaust leaves. And how much of the rocket is fuel, compared with what is left when the fuel is gone.", "pause": 1.0},
+    {"id": "08-recall", "chapter": "Retrieval check", "text": "Your turn. Without looking, name the two things that decide how much speed a rocket gets from its fuel. Say them out loud.", "pause": 8},
+    {"id": "09-answer", "chapter": null, "text": "Exhaust speed, and the mass ratio: the full mass divided by the empty mass. If you got both, well done.", "pause": 1.0},
+    {"id": "10-close", "chapter": "Do it for real", "text": "Before next time, try it yourself. Sit on an office chair with wheels, throw something heavy forwards, and notice which way you roll. Then throw something lighter, just as hard. Tell Claude what changed. Next lesson: why faster exhaust buys you more speed from the same fuel.", "pause": 0.5}
+  ]
+}

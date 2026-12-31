@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-accent="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Styles fixture</title>
+<meta name="learned-course" content="styles-fixture">
+<meta name="learned-course-title" content="Styles Fixture">
+<meta name="learned-lesson" content="0098">
+<meta name="learned-port" content="8710">
+<meta name="learn3d" content="2.1.0">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/learned.css">
+<link rel="stylesheet" href="assets/learn3d.css">
+<script src="assets/learned.js"></script>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/learn3d.js"></script>
+</head>
+<body><main class="l-lesson">
+<!-- One view per style, the same small machine in each, so every style can be checked against the
+     course palette in one verify run. Copy a section's pattern into a lesson; never ship this page. -->
+<section class="l-screen" data-title="Clay"><h2>Clay</h2>
+<div class="l-3d" data-l3d="clay" data-height="340" aria-label="clay machine">
+  <dl class="l3d-key"><dt data-part="core">Core</dt><dd>The core.</dd><dt data-part="loop">Loop</dt><dd>The loop.</dd><dt data-part="tool">Tool</dt><dd>A tool.</dd></dl>
+</div></section>
+<section class="l-screen" data-title="Diorama"><h2>Diorama</h2>
+<div class="l-3d" data-l3d="diorama" data-height="340" aria-label="diorama machine">
+  <dl class="l3d-key"><dt data-part="core">Core</dt><dd>The core.</dd><dt data-part="loop">Loop</dt><dd>The loop.</dd><dt data-part="tool">Tool</dt><dd>A tool.</dd></dl>
+</div></section>
+<section class="l-screen" data-title="Hologram"><h2>Hologram</h2>
+<div class="l-3d" data-l3d="holo" data-height="340" aria-label="hologram machine">
+  <dl class="l3d-key"><dt data-part="core">Core</dt><dd>The core.</dd><dt data-part="loop">Loop</dt><dd>The loop.</dd><dt data-part="tool">Tool</dt><dd>A tool.</dd></dl>
+</div></section>
+<section class="l-screen" data-title="Blueprint"><h2>Blueprint</h2>
+<div class="l-3d" data-l3d="blueprint" data-height="340" aria-label="blueprint machine">
+  <dl class="l3d-key"><dt data-part="core">Core</dt><dd>The core.</dd><dt data-part="loop">Loop</dt><dd>The loop.</dd><dt data-part="tool">Tool</dt><dd>A tool.</dd></dl>
+</div></section>
+<section class="l-screen" data-title="Riso"><h2>Risograph</h2>
+<div class="l-3d" data-l3d="riso" data-height="340" aria-label="riso machine">
+  <dl class="l3d-key"><dt data-part="core">Core</dt><dd>The core.</dd><dt data-part="loop">Loop</dt><dd>The loop.</dd><dt data-part="tool">Tool</dt><dd>A tool.</dd></dl>
+</div></section>
+<section class="l-screen" data-title="Flow"><h2>Kinetic flow</h2>
+<div class="l-3d" data-l3d="flow" data-height="340" aria-label="request flow">
+  <dl class="l3d-key"><dt data-part="you">You</dt><dd>You send a request.</dd><dt data-part="model">Model</dt><dd>Decides the next step.</dd>
+    <dt data-part="tools">Tools</dt><dd>Act on the world.</dd><dt data-part="ctx">Context</dt><dd>What the model sees.</dd></dl>
+  <ol class="l3d-steps"><li data-focus="you">A request comes in.</li><li data-edge="model>tools">The model calls a tool.</li><li data-focus="ctx">Results land in context.</li></ol>
+</div></section>
+<section class="l-screen" data-title="Physics"><h2>Physics</h2>
+<div class="l-3d" data-l3d="phys" data-height="340" aria-label="context window filling up">
+  <dl class="l3d-key"><dt data-part="window">Context window</dt><dd>Everything the model can see at once.</dd></dl>
+</div></section>
+</main>
+<script type="module">
+const { THREE } = L3D;
+function machine(k) {
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.8, 48, 32), k.mat('--accent'));
+  const loop = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.08, 20, 120), k.mat('--accent-2'));
+  loop.rotation.x = Math.PI / 2;
+  const tool = k.box(0.7, 0.7, 0.7, { color: '--accent-3' });
+  tool.position.set(2.6, 0, 0);
+  const tool2 = k.box(0.6, 0.6, 0.6, { color: '--accent-4' }); tool2.position.set(-2.4, 0, 0.6);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.14, 64), k.mat('--surface-2', { finish: 'matte' }));
+  base.position.y = -0.9;
+  k.root.add(core, loop, tool, tool2, base);
+  k.part('core', core); k.part('loop', loop); k.part('tool', tool);
+  k.ambient((dt) => { loop.rotation.z += dt * 0.3; });
+}
+for (const s of ['clay', 'diorama', 'holo', 'blueprint', 'riso']) L3D.view(s, machine, { style: s });
+L3D.flow('flow', {
+  nodes: [{ id: 'you', label: 'You', sub: 'request', x: 5, y: 50, color: '--accent-4' },
+    { id: 'model', label: 'Model', sub: 'decides', x: 45, y: 12, color: '--accent' },
+    { id: 'tools', label: 'Tools', sub: 'act', x: 92, y: 12, color: '--accent-2' },
+    { id: 'ctx', label: 'Context', sub: 'what it sees', x: 45, y: 88, color: '--accent-3' }],
+  edges: [['you', 'model'], ['model', 'tools', { label: 'tool call' }], ['tools', 'ctx', { label: 'result' }], ['ctx', 'model']]
+});
+L3D.physics('phys', {
+  zones: [{ id: 'window', label: 'Context window', x: 200, y: 140, w: 280, h: 230 }],
+  spawn: { items: [{ label: 'prompt', color: '--accent', w: 90, h: 32 }, { label: 'tool result', color: '--accent-2', w: 110, h: 34 },
+    { label: 'file', color: '--accent-3', w: 80, h: 30 }, { label: 'memory', color: '--accent-4', w: 96, h: 32 }], every: 700, max: 26, x: [240, 440] },
+  meter: { zone: 'window', label: 'Used', overflow: 'fade-oldest' },
+  onTick: (s) => `Context used: <b>${Math.round(Math.min(s.fill, 1) * 100)}%</b>`
+});
+</script>
+</body>
+</html>

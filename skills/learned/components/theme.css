@@ -1,0 +1,150 @@
+/* theme.css — the course brand, as tokens. learned-theme v1
+   ------------------------------------------------------------------
+   The ONLY stylesheet the brand step edits (brand.md). learned.css reads
+   these tokens and nothing else, so changing a value here re-brands every
+   lesson, the brand preview and the glossary at once.
+
+   Rules
+   - Replace values, never rename or delete a token.
+   - Fill all three blocks: light (:root), dark (media query) and dark
+     ([data-theme="dark"]). The two dark blocks must be identical.
+   - `L check` measures: ink/bg >= 7, ink-soft/bg >= 4.5, ink-faint/bg >= 3,
+     on-brand/brand >= 4.5, each accent/bg >= 3, on-accent/each accent >= 4.5,
+     in light and in dark.
+   - learned.css also needs: ink-faint >= 4.5 on bg, surface and surface-2
+     (it labels small text), and each accent mixed 70% with 30% ink >= 4.5
+     on bg, surface and its 12% tint (accent-coloured small text).
+   - --motif-opacity <= 0.2: the strongest motif pixel then leaves text over
+     the hero at its full contrast tier.
+   ------------------------------------------------------------------ */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --bg:        #f6f6fa;
+  --surface:   #ffffff;
+  --surface-2: #ecedf5;
+  --rule:      #dcdeea;
+
+  /* text */
+  --ink:       #15172b;
+  --ink-soft:  #474b66;
+  --ink-faint: #646880;
+
+  /* identity */
+  --brand:     #3d3fd4;
+  --brand-2:   #ff7a45;
+  --on-brand:  #ffffff;
+
+  /* one accent per lesson: <html data-accent="1..6"> */
+  --accent-1:  #3d3fd4;
+  --accent-2:  #c2410c;
+  --accent-3:  #0f766e;
+  --accent-4:  #a21caf;
+  --accent-5:  #1d4ed8;
+  --accent-6:  #b45309;
+  --on-accent: #ffffff;
+
+  /* feedback */
+  --good:      #1d7a4b;
+  --good-bg:   #e4f4ea;
+  --bad:       #b42318;
+  --bad-bg:    #fdecea;
+  --warn:      #8a5a00;
+  --warn-bg:   #fff3d6;
+
+  /* type */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:    "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* shape */
+  --radius:    12px;
+  --radius-lg: 20px;
+  --shadow:    0 1px 2px rgb(21 23 43 / 6%), 0 8px 28px rgb(21 23 43 / 8%);
+
+  /* motif: a subtle repeating pattern behind heroes (keep it quiet) */
+  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='6' cy='6' r='1.6' fill='%233d3fd4'/%3E%3Ccircle cx='30' cy='22' r='1.1' fill='%23ff7a45'/%3E%3C/svg%3E");
+  --motif-opacity: 0.2;
+
+  /* semantic materials for 3D scenes (learn3d kit 2.11): what a thing is made of, so people and rooms are not painted
+     in brand accents. Skin stays the same in dark mode; floor, wall, paper, metal and glass dim. */
+  --skin-1: #f3d9c6; --skin-2: #ebc6a8; --skin-3: #e0b08c; --skin-4: #cf9a74; --skin-5: #b9805a;
+  --skin-6: #9e6646; --skin-7: #845237; --skin-8: #6a3f2b; --skin-9: #523022; --skin-10: #3b2219;
+  --hair-1: #1f1a17; --hair-2: #4a3020; --hair-3: #7a5232; --hair-4: #b98a4e; --hair-5: #9c4228; --hair-6: #b9b4ac;
+  --fabric-1: #33435c; --fabric-2: #7a8c6e; --fabric-3: #b5654a; --fabric-4: #ddd2bb;
+  --wood: #a8794f; --metal: #9aa3ad; --paper: #f4f1ea; --floor: #bfb6a6; --wall: #efebe4; --glass: #bcd4e0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:        #0f1020;
+    --surface:   #181a2e;
+    --surface-2: #22253d;
+    --rule:      #2f3350;
+    --ink:       #eef0fb;
+    --ink-soft:  #b7bbd6;
+    --ink-faint: #8a8fae;
+    --brand:     #8b8dff;
+    --brand-2:   #ff9a6b;
+    --on-brand:  #0f1020;
+    --accent-1:  #9799ff;
+    --accent-2:  #ff8f5c;
+    --accent-3:  #3dd6c4;
+    --accent-4:  #e88bf5;
+    --accent-5:  #7fa8ff;
+    --accent-6:  #f5b54a;
+    --on-accent: #0f1020;
+    --good:      #5fd394;
+    --good-bg:   #15301f;
+    --bad:       #ff8a80;
+    --bad-bg:    #3a1715;
+    --warn:      #f5c25b;
+    --warn-bg:   #352a0e;
+    --shadow:    0 1px 2px rgb(0 0 0 / 30%), 0 10px 30px rgb(0 0 0 / 35%);
+    --motif-opacity: 0.16;
+    --floor:     #46433d;
+    --wall:      #3a3833;
+    --paper:     #dcd6c9;
+    --metal:     #8a929b;
+    --glass:     #7f9aa8;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:        #0f1020;
+  --surface:   #181a2e;
+  --surface-2: #22253d;
+  --rule:      #2f3350;
+  --ink:       #eef0fb;
+  --ink-soft:  #b7bbd6;
+  --ink-faint: #8a8fae;
+  --brand:     #8b8dff;
+  --brand-2:   #ff9a6b;
+  --on-brand:  #0f1020;
+  --accent-1:  #9799ff;
+  --accent-2:  #ff8f5c;
+  --accent-3:  #3dd6c4;
+  --accent-4:  #e88bf5;
+  --accent-5:  #7fa8ff;
+  --accent-6:  #f5b54a;
+  --on-accent: #0f1020;
+  --good:      #5fd394;
+  --good-bg:   #15301f;
+  --bad:       #ff8a80;
+  --bad-bg:    #3a1715;
+  --warn:      #f5c25b;
+  --warn-bg:   #352a0e;
+  --shadow:    0 1px 2px rgb(0 0 0 / 30%), 0 10px 30px rgb(0 0 0 / 35%);
+  --motif-opacity: 0.16;
+  --floor:     #46433d;
+  --wall:      #3a3833;
+  --paper:     #dcd6c9;
+  --metal:     #8a929b;
+  --glass:     #7f9aa8;
+}

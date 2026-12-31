@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-accent="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulation fixture</title>
+<meta name="learned-course" content="sim-fixture">
+<meta name="learned-course-title" content="Simulation Fixture">
+<meta name="learned-lesson" content="0096">
+<meta name="learned-port" content="8710">
+<meta name="learn3d" content="2.2.0">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/learned.css">
+<link rel="stylesheet" href="assets/learn3d.css">
+<script src="assets/learned.js"></script>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/learn3d.js"></script>
+</head>
+<body><main class="l-lesson">
+<!-- k.physics (Rapier rigid bodies: drop it, tilt it, push harder) and k.field (GPU particles). -->
+<section class="l-screen" data-title="Sandbox"><h2>Tilt the ramp</h2>
+<div class="l-3d" data-l3d="ramp" data-height="380" aria-label="blocks on a tilting ramp">
+  <dl class="l3d-key"><dt data-part="ramp">Ramp</dt><dd>Tilt it with the slider.</dd><dt data-part="ball">Ball</dt><dd>Grab it and throw it.</dd></dl>
+</div></section>
+<section class="l-screen" data-title="Field"><h2>A flow you can see</h2>
+<div class="l-3d" data-l3d="curl" data-height="360" aria-label="particles in a curl-noise field"></div>
+<div class="l-3d" data-l3d="stream" data-height="300" aria-label="a stream of particles"></div>
+<div class="l-3d" data-l3d="vortex" data-height="300" aria-label="a vortex of particles"></div>
+</section>
+</main>
+<script type="module">
+const { THREE } = L3D;
+L3D.view('ramp', async (k) => {
+  const ramp = k.box(6, 0.25, 2.4, { color: '--accent-2' });
+  ramp.position.set(0, 0.2, 0); k.root.add(ramp);
+  const blocks = [];
+  for (let i = 0; i < 6; i++) { const b = k.box(0.5, 0.5, 0.5, { color: ['--accent', '--accent-3', '--accent-4'][i % 3] }); b.position.set(-1.6 + (i % 3) * 0.6, 0.65 + Math.floor(i / 3) * 0.55, 0); k.root.add(b); blocks.push(b); }
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.32, 32, 20), k.mat('--accent-4')); ball.position.set(2.2, 1.6, 0); k.root.add(ball);
+  k.part('ramp', ramp); k.part('ball', ball);
+  const P = await k.physics({ gravity: -9.81 });
+  P.ground(-1.2);
+  const rampB = P.body(ramp, { type: 'kinematic' });
+  blocks.forEach((b) => P.body(b, { mass: 1 }));
+  const ballB = P.body(ball, { mass: 2, bounce: 0.4 });
+  k.slider({ label: 'Ramp angle', min: -25, max: 25, step: 1, value: 0, unit: '°', onInput: (v) => P.tilt(rampB, [0, 0, THREE.MathUtils.degToRad(v)]) });
+  k.button('Push harder', () => P.push(ballB, [-6, 2, 0]));
+  k.button('Drop another', () => { const b = k.box(0.45, 0.45, 0.45, { color: '--accent-3' }); b.position.set(0, 3, 0); k.root.add(b); P.body(b, { mass: 1 }); });
+  k.button('Reset', () => P.reset());
+}, { style: 'clay' });
+L3D.view('curl', (k) => { k.field({ type: 'curl', count: 65536, bounds: [7, 4, 7] }); }, { style: 'holo', floor: false });
+L3D.view('stream', (k) => { k.field({ type: 'stream', count: 32768, bounds: [9, 2, 3], colors: ['--accent-2', '--accent'] }); }, { style: 'blueprint', floor: false });
+L3D.view('vortex', (k) => { k.field({ type: 'vortex', count: 32768, bounds: [6, 2.5, 6], colors: ['--accent', '--accent-3'] }); }, { style: 'riso', floor: false });
+</script>
+</body>
+</html>

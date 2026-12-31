@@ -1,0 +1,7 @@
+Rapier (rapier3d-compat 0.14.0, vendored as components/vendor/rapier3d-compat.mjs)
+Copyright 2020 Dimforge EURL
+https://rapier.rs · https://github.com/dimforge/rapier
+
+Licensed under the Apache License, Version 2.0 (rapier-LICENSE.txt in this folder).
+The file is redistributed unmodified, exactly as published on npm as @dimforge/rapier3d-compat@0.14.0 (rapier.es.js).
+The upstream project ships no NOTICE file; this notice records the attribution the Apache License asks for.

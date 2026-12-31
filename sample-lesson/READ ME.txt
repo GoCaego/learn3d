@@ -1,0 +1,9 @@
+The Switchyard: what a substation connects
+A short interactive lesson with 3D models you can turn, three narrated walkthroughs, and a few quick questions.
+
+How to open it
+1. Download the repo and open this folder.
+2. Double-click "Open me.html". It opens in your web browser. Nothing to install, but stay online: it loads the free 3D library from the internet.
+3. Use Chrome, Safari or Edge on a computer for the best 3D. Turn the sound on for the walkthroughs (press play).
+
+Tip: drag a model to turn it, pinch or scroll to zoom. Your progress stays in your own browser.

@@ -1,0 +1,149 @@
+/* theme.css — the course brand, as tokens. learned-theme v1
+   ------------------------------------------------------------------
+   The ONLY stylesheet the brand step edits (brand.md). learned.css reads
+   these tokens and nothing else, so changing a value here re-brands every
+   lesson, the brand preview and the glossary at once.
+
+   Rules
+   - Replace values, never rename or delete a token.
+   - Fill all three blocks: light (:root), dark (media query) and dark
+     ([data-theme="dark"]). The two dark blocks must be identical.
+   - `L check` measures: ink/bg >= 7, ink-soft/bg >= 4.5, ink-faint/bg >= 3,
+     on-brand/brand >= 4.5, each accent/bg >= 3, on-accent/each accent >= 4.5,
+     in light and in dark.
+   - learned.css also needs: ink-faint >= 4.5 on bg, surface and surface-2
+     (it labels small text), and each accent mixed 70% with 30% ink >= 4.5
+     on bg, surface and its 12% tint (accent-coloured small text).
+   - --motif-opacity <= 0.2: the strongest motif pixel then leaves text over
+     the hero at its full contrast tier.
+   ------------------------------------------------------------------ */
+
+/* Studio type, stored with the course so lessons work offline: Instrument Serif, Inter Tight, IBM Plex Mono */
+@import url("vendor/fonts/studio.css");
+
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --bg:        #f3f5f7;
+  --surface:   #ffffff;
+  --surface-2: #e6eaee;
+  --rule:      #d0d7de;
+
+  /* text */
+  --ink:       #0f1720;
+  --ink-soft:  #3b4654;
+  --ink-faint: #4f5c6b;
+
+  /* identity */
+  --brand:     #1e4fa8;
+  --brand-2:   #b45309;
+  --on-brand:  #ffffff;
+
+  /* one accent per lesson: <html data-accent="1..6"> */
+  --accent-1:  #1e4fa8;
+  --accent-2:  #b45309;
+  --accent-3:  #0f766e;
+  --accent-4:  #6d3fc4;
+  --accent-5:  #2f7d32;
+  --accent-6:  #9a3412;
+  --on-accent: #ffffff;
+
+  /* charts (kit 2.6): the same hues, stepped to pass the chart checks (lightness band, chroma, colour-blind separation) */
+  --chart-1:   #2563c9;
+  --chart-2:   #b45309;
+  --chart-3:   #0f8a7e;
+  --chart-4:   #8b4fd0;
+
+  /* feedback */
+  --good:      #1d7a4b;
+  --good-bg:   #e4f4ea;
+  --bad:       #b42318;
+  --bad-bg:    #fdecea;
+  --warn:      #8a5a00;
+  --warn-bg:   #fff3d6;
+
+  /* type */
+  --font-display: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --display-weight: 400;   /* Instrument Serif has one weight: headings never get a faked bold */
+  font-synthesis-weight: none;   /* every page (index, glossary too): use real weights only */
+  --font-body:    "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* shape */
+  --radius:    10px;
+  --radius-lg: 16px;
+  --shadow:    0 1px 2px rgb(21 23 43 / 6%), 0 8px 28px rgb(21 23 43 / 8%);
+
+  /* motif: a subtle repeating pattern behind heroes (keep it quiet) */
+  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M4 10H44M24 10V17' fill='none' stroke='%231e4fa8' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='23' r='6' fill='none' stroke='%231e4fa8' stroke-width='1.6'/%3E%3Ccircle cx='24' cy='32' r='6' fill='none' stroke='%23b45309' stroke-width='1.6'/%3E%3C/svg%3E");
+  --motif-opacity: 0.13;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:        #0b1118;
+    --surface:   #121a24;
+    --surface-2: #1a2431;
+    --rule:      #283447;
+    --ink:       #e8eef5;
+    --ink-soft:  #b3c0cf;
+    --ink-faint: #8d9bad;
+    --brand:     #7aa7ff;
+    --brand-2:   #f5a524;
+    --on-brand:  #0b1118;
+    --accent-1:  #7aa7ff;
+    --accent-2:  #f5a524;
+    --accent-3:  #4fd1c5;
+    --accent-4:  #b79bff;
+    --accent-5:  #7fd48c;
+    --accent-6:  #ff9466;
+    --on-accent: #0b1118;
+    --chart-1:   #4f86e8;
+    --chart-2:   #d9862a;
+    --chart-3:   #22a99a;
+    --chart-4:   #9a7ae0;
+    --good:      #5fd394;
+    --good-bg:   #15301f;
+    --bad:       #ff8a80;
+    --bad-bg:    #3a1715;
+    --warn:      #f5c25b;
+    --warn-bg:   #352a0e;
+    --shadow:    0 1px 2px rgb(0 0 0 / 30%), 0 10px 30px rgb(0 0 0 / 35%);
+    --motif-opacity: 0.11;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:        #0b1118;
+  --surface:   #121a24;
+  --surface-2: #1a2431;
+  --rule:      #283447;
+  --ink:       #e8eef5;
+  --ink-soft:  #b3c0cf;
+  --ink-faint: #8d9bad;
+  --brand:     #7aa7ff;
+  --brand-2:   #f5a524;
+  --on-brand:  #0b1118;
+  --accent-1:  #7aa7ff;
+  --accent-2:  #f5a524;
+  --accent-3:  #4fd1c5;
+  --accent-4:  #b79bff;
+  --accent-5:  #7fd48c;
+  --accent-6:  #ff9466;
+  --on-accent: #0b1118;
+  --chart-1:   #4f86e8;
+  --chart-2:   #d9862a;
+  --chart-3:   #22a99a;
+  --chart-4:   #9a7ae0;
+  --good:      #5fd394;
+  --good-bg:   #15301f;
+  --bad:       #ff8a80;
+  --bad-bg:    #3a1715;
+  --warn:      #f5c25b;
+  --warn-bg:   #352a0e;
+  --shadow:    0 1px 2px rgb(0 0 0 / 30%), 0 10px 30px rgb(0 0 0 / 35%);
+  --motif-opacity: 0.11;
+}
